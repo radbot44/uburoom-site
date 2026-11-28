@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "uburoom-site",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+  // Optional: manage custom domains in code instead of the Cloudflare dashboard.
+  // "workers_dev": false,
+  // "preview_urls": false,
+  // "routes": [
+  //   { "pattern": "uburoom.com", "custom_domain": true },
+  //   { "pattern": "www.uburoom.com", "custom_domain": true }
+  // ]
+}
