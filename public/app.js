@@ -2,8 +2,16 @@
 (() => {
   const root = document.documentElement;
   const APPEARANCE_KEY = 'uburoom.appearance';
+  const RELEASES_URL = 'https://github.com/radbot44/uburoom/releases';
   const WORDMARK_SVG = "<?xml version='1.0' encoding='UTF-8'?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"944.16\" height=\"293.50610000000006\" viewBox=\"66.5 500.0 944.16 293.50610000000006\">\n  <title>uburoom wordmark \u2014 brand colors</title>\n  <desc>uburoom wordmark using the slate brand palette: ubu in orange #FF9954, room in off-white #F8F7F4, and the oo underline in pink #FF7197.</desc>\n\n  <path id=\"letter-u-first\" fill=\"#FF9954\" fill-rule=\"evenodd\" d=\"M 90.5 571.5 H 131.5 V 629.2 C 131.5 649.6 135.4 660.2 150.6 660.2 C 163.3 660.2 169.5 650.3 169.5 630.4 V 571.5 H 211.5 V 696.5 H 169.5 V 682.8 C 160.3 694.1 148.0 700.4 133.0 700.4 C 104.7 700.4 90.5 681.8 90.5 651.2 Z\"/>\n  <path id=\"letter-b\" fill=\"#FF9954\" fill-rule=\"evenodd\" d=\"M 220.5 524 H 261.5 V 584.9 C 270.5 574.0 283.7 568.4 299.1 568.4 C 333.5 568.4 359.4 597.0 359.4 634.9 C 359.4 673.4 334.0 700.5 299.1 700.5 C 283.3 700.5 270.2 694.6 261.5 683.7 V 696.5 H 220.5 Z M 317.8 633.45 A 28.05 27.85 0 1 0 261.7 633.45 A 28.05 27.85 0 1 0 317.8 633.45 Z\"/>\n  <path id=\"letter-u-second\" fill=\"#FF9954\" fill-rule=\"evenodd\" d=\"M 90.5 571.5 H 131.5 V 629.2 C 131.5 649.6 135.4 660.2 150.6 660.2 C 163.3 660.2 169.5 650.3 169.5 630.4 V 571.5 H 211.5 V 696.5 H 169.5 V 682.8 C 160.3 694.1 148.0 700.4 133.0 700.4 C 104.7 700.4 90.5 681.8 90.5 651.2 Z\" transform=\"translate(264.9600 0)\"/>\n  <path id=\"letter-r\" fill=\"#F8F7F4\" fill-rule=\"evenodd\" d=\"M 496.5 571.5 H 537.5 V 587.8 C 546.0 575.0 557.7 568.5 572.5 568.5 V 608.5 C 558.7 608.5 548.0 611.3 542.5 620.1 C 538.8 626.0 538.5 634.1 538.5 646.5 V 696.5 H 496.5 Z\" transform=\"translate(-9.5400 0)\"/>\n  <circle id=\"letter-o-first\" cx=\"618.4600\" cy=\"634.4500\" r=\"48.3813\" fill=\"none\" stroke=\"#F8F7F4\" stroke-width=\"35.3374\"/><circle id=\"letter-o-second\" cx=\"737.3500\" cy=\"634.4500\" r=\"48.3813\" fill=\"none\" stroke=\"#F8F7F4\" stroke-width=\"35.3374\"/><path id=\"letter-m\" fill=\"#F8F7F4\" fill-rule=\"evenodd\" d=\"M 823.5 696.5 V 571.5 H 862.5 V 584.9 C 870.5 573.2 881.5 567.6 894.6 567.6 C 910.9 567.6 922.9 574.5 930.4 587.9 C 938.7 575.0 951.9 567.6 967.3 567.6 C 995.1 567.6 1010.7 586.5 1010.7 619.1 V 696.5 H 968.5 V 634.3 C 968.5 615.0 963.3 606.1 953.1 606.1 C 942.8 606.1 937.5 615.0 937.5 634.3 V 696.5 H 896.5 V 635.0 C 896.5 615.6 891.9 606.4 880.2 606.4 C 868.6 606.4 864.5 616.6 864.5 635.0 V 696.5 Z\" transform=\"translate(-24.0400 0)\"/>\n\n  <line x1=\"601.9475\" x2=\"753.8625\" y1=\"743.0031\" y2=\"743.0031\" stroke=\"#FF7197\" stroke-width=\"53.0061\" stroke-linecap=\"butt\"/>\n</svg>";
-  const SCREENSHOTS = {"room-dark": "/assets/screenshots/room-dark.webp", "room-light": "/assets/screenshots/room-light.webp", "settings-dark": "/assets/screenshots/settings-dark.webp", "settings-light": "/assets/screenshots/settings-light.webp", "permissions-dark": "/assets/screenshots/permissions-dark.webp", "permissions-light": "/assets/screenshots/permissions-light.webp"};
+  const SCREENSHOTS = {
+    'room-dark': '/assets/screenshots/room-dark.webp',
+    'room-light': '/assets/screenshots/room-light.webp',
+    'settings-dark': '/assets/screenshots/settings-dark.webp',
+    'settings-light': '/assets/screenshots/settings-light.webp',
+    'permissions-dark': '/assets/screenshots/permissions-dark.webp',
+    'permissions-light': '/assets/screenshots/permissions-light.webp',
+  };
   const SCREENSHOT_CAPTIONS = {
     room: {
       alt: 'uburoom watch room showing synchronized video stage, three Viewers in Friday night, Queue with Auto-play and Auto-queue, and Movies library posters',
@@ -22,8 +30,8 @@
     windows: [
       'git clone https://github.com/radbot44/uburoom.git',
       'cd uburoom',
-      'install-uburoom.bat',
-      'run-uburoom.bat',
+      '.\\install-uburoom.bat',
+      '.\\run-uburoom.bat',
     ].join('\n'),
     unix: [
       'git clone https://github.com/radbot44/uburoom.git',
@@ -36,6 +44,7 @@
   const forcedColors = window.matchMedia('(forced-colors: active)');
   const brandCache = new Map();
   let currentSurface = 'room';
+  let userPickedInstallTab = false;
 
   function readAppearance() {
     try {
@@ -88,17 +97,30 @@
     return brandCache.get(key);
   }
 
+  function syncPreviewButtons() {
+    for (const btn of document.querySelectorAll('[data-preview-surface]')) {
+      const isSelected = btn.dataset.previewSurface === currentSurface;
+      btn.setAttribute('aria-pressed', String(isSelected));
+      btn.tabIndex = isSelected ? 0 : -1;
+    }
+  }
+
   function renderScreenshot() {
     const img = document.getElementById('preview-shot');
     const caption = document.getElementById('preview-caption');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
     const themeKey = root.dataset.theme === 'light' ? 'light' : 'dark';
     const src = SCREENSHOTS[currentSurface + '-' + themeKey];
     const meta = SCREENSHOT_CAPTIONS[currentSurface] || SCREENSHOT_CAPTIONS.room;
-    if (img && src && img.getAttribute('src') !== src) {
-      img.setAttribute('src', src);
-    }
+
+    if (img && src && img.getAttribute('src') !== src) img.setAttribute('src', src);
     if (img) img.setAttribute('alt', meta.alt);
     if (caption) caption.textContent = meta.caption;
+
+    if (lightboxImg && src && lightboxImg.getAttribute('src') !== src) lightboxImg.setAttribute('src', src);
+    if (lightboxImg) lightboxImg.setAttribute('alt', meta.alt);
+    if (lightboxCaption) lightboxCaption.textContent = meta.caption;
   }
 
   function renderAppearance() {
@@ -158,12 +180,12 @@
             : (index + (['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : -1) + choices.length) % choices.length;
       const target = choices[nextIndex];
       target.focus();
-      onSelect(target);
+      onSelect(target, true);
       refresh();
     });
     for (const b of items()) {
       b.addEventListener('click', () => {
-        onSelect(b);
+        onSelect(b, true);
         refresh();
       });
     }
@@ -193,7 +215,9 @@
           : event.key === 'End'
             ? choices.length - 1
             : (index + (event.key === 'ArrowRight' ? 1 : -1) + choices.length) % choices.length;
-      choices[nextIndex].focus();
+      const target = choices[nextIndex];
+      target.focus();
+      onSelect(target);
       refresh();
     });
     for (const b of items()) {
@@ -231,19 +255,19 @@
     }
   }
 
-  function showPopover(trigger, text) {
+  function showPopover(trigger, text, ok = true) {
     if (!trigger || !trigger.isConnected) return;
     dismissPopover();
 
     const popover = document.createElement('div');
-    popover.className = 'watch-popover state-success';
-    popover.setAttribute('role', 'status');
-    popover.setAttribute('aria-live', 'polite');
+    popover.className = 'watch-popover ' + (ok ? 'state-success' : 'state-error');
+    popover.setAttribute('role', ok ? 'status' : 'alert');
+    popover.setAttribute('aria-live', ok ? 'polite' : 'assertive');
 
     const iconSpan = document.createElement('span');
     iconSpan.className = 'popover-icon';
     iconSpan.setAttribute('aria-hidden', 'true');
-    iconSpan.append(spriteIcon('check'));
+    iconSpan.append(spriteIcon(ok ? 'check' : 'alert'));
     popover.append(iconSpan);
 
     const textSpan = document.createElement('span');
@@ -319,31 +343,87 @@
     return 'windows';
   }
 
-  function hydrateLatestRelease() {
+  function findReleaseAsset(assets, matcher) {
+    return assets.find(
+      a => a && typeof a.name === 'string' && typeof a.browser_download_url === 'string' && matcher.test(a.name),
+    );
+  }
+
+  function hydrateLatestRelease(selectInstallTabByKey, visitorPlatform) {
     try {
       fetch('https://api.github.com/repos/radbot44/uburoom/releases')
         .then(res => (res.ok ? res.json() : null))
         .then(list => {
           if (!Array.isArray(list) || !list.length) return;
-          const release = list.find(item => item && !item.draft) || list[0];
+          const release = list.find(item => item && !item.draft);
           if (!release) return;
+
+          const tag = typeof release.tag_name === 'string' ? release.tag_name.trim() : '';
+          const releaseUrl = typeof release.html_url === 'string' ? release.html_url : RELEASES_URL;
+          const prefix = release.prerelease ? 'Pre-release' : 'Latest release';
+
           const tagEl = document.getElementById('release-tag');
-          if (tagEl && typeof release.tag_name === 'string' && release.tag_name.trim()) {
-            const prefix = release.prerelease ? 'Pre-release' : 'Latest release';
-            tagEl.textContent = prefix + ' (' + release.tag_name.trim() + ')';
+          if (tagEl && tag) {
+            tagEl.textContent = prefix + ' (' + tag + ')';
           }
+
+          const releasePill = document.getElementById('install-release-pill');
+          if (releasePill && tag) {
+            releasePill.textContent = prefix + ' ' + tag;
+            releasePill.href = releaseUrl;
+          }
+
           const assets = Array.isArray(release.assets) ? release.assets : [];
-          const setupAsset = assets.find(a => a && typeof a.name === 'string' && /-setup\.exe$/i.test(a.name));
-          const zipAsset = assets.find(a => a && typeof a.name === 'string' && /-win-x64\.zip$/i.test(a.name));
+          const setupAsset = findReleaseAsset(assets, /-setup\.exe$/i);
+          const zipAsset = findReleaseAsset(assets, /win-x64.*\.zip$/i);
+
           const setupLink = document.getElementById('download-setup-link');
-          if (setupLink && setupAsset && typeof setupAsset.browser_download_url === 'string') {
-            setupLink.href = setupAsset.browser_download_url;
-            setupLink.title = setupAsset.name;
+          const installerBadge = document.getElementById('installer-status-badge');
+          const installerUnavailable = document.getElementById('installer-unavailable-note');
+
+          if (setupAsset) {
+            if (setupLink) {
+              setupLink.href = setupAsset.browser_download_url;
+              setupLink.title = setupAsset.name;
+              setupLink.textContent = tag ? 'Download installer (' + tag + ')' : 'Download installer';
+              setupLink.classList.add('primary');
+              setupLink.classList.remove('quiet');
+            }
+            if (installerBadge) {
+              installerBadge.textContent = 'Recommended';
+              installerBadge.classList.add('is-recommended');
+            }
+            if (installerUnavailable) installerUnavailable.hidden = true;
+          } else {
+            if (setupLink) {
+              setupLink.href = releaseUrl;
+              setupLink.removeAttribute('title');
+              setupLink.textContent = 'View GitHub Releases';
+              setupLink.classList.remove('primary');
+              setupLink.classList.add('quiet');
+            }
+            if (installerBadge) {
+              installerBadge.textContent = 'Not in ' + (tag || 'current release');
+              installerBadge.classList.remove('is-recommended');
+            }
+            if (installerUnavailable) installerUnavailable.hidden = false;
+            if (!userPickedInstallTab && visitorPlatform === 'windows' && zipAsset) {
+              selectInstallTabByKey('portable-zip', false);
+            }
           }
+
           const zipLink = document.getElementById('download-zip-link');
-          if (zipLink && zipAsset && typeof zipAsset.browser_download_url === 'string') {
-            zipLink.href = zipAsset.browser_download_url;
-            zipLink.title = zipAsset.name;
+          const zipBadge = document.getElementById('zip-status-badge');
+          if (zipAsset) {
+            if (zipLink) {
+              zipLink.href = zipAsset.browser_download_url;
+              zipLink.title = zipAsset.name;
+              zipLink.textContent = tag ? 'Download portable ZIP (' + tag + ')' : 'Download portable ZIP';
+            }
+            if (zipBadge && !setupAsset) {
+              zipBadge.textContent = 'Available now · ' + (tag || 'Windows 64-bit');
+              zipBadge.classList.add('is-recommended');
+            }
           }
         })
         .catch(() => null);
@@ -360,30 +440,69 @@
       });
     }
 
-    const previewGroup = document.getElementById('preview-surface-group');
-    bindSegmented(previewGroup, selected => {
-      const next = selected.dataset.previewSurface;
+    const selectPreviewSurface = selected => {
+      const next = selected && selected.dataset.previewSurface;
       if (!next || !SCREENSHOT_CAPTIONS[next]) return;
       currentSurface = next;
-      for (const btn of previewGroup.querySelectorAll('button.group-button')) {
-        btn.setAttribute('aria-pressed', String(btn === selected));
-      }
+      syncPreviewButtons();
       renderScreenshot();
-    });
+    };
+    bindSegmented(document.getElementById('preview-surface-group'), selectPreviewSurface);
+    bindSegmented(document.getElementById('lightbox-surface-group'), selectPreviewSurface);
+
+    const lightbox = document.getElementById('lightbox');
+    const previewTrigger = document.getElementById('preview-trigger');
+    const expandBtn = document.getElementById('preview-expand-btn');
+    const lightboxClose = document.getElementById('lightbox-close');
+    let lastLightboxTrigger = null;
+
+    const openLightbox = trigger => {
+      if (!lightbox || typeof lightbox.showModal !== 'function') return;
+      lastLightboxTrigger = trigger || previewTrigger;
+      renderScreenshot();
+      syncPreviewButtons();
+      if (!lightbox.open) lightbox.showModal();
+    };
+
+    if (previewTrigger) previewTrigger.addEventListener('click', () => openLightbox(previewTrigger));
+    if (expandBtn) expandBtn.addEventListener('click', () => openLightbox(expandBtn));
+    if (lightboxClose && lightbox) lightboxClose.addEventListener('click', () => lightbox.close());
+    if (lightbox) {
+      lightbox.addEventListener('click', event => {
+        if (event.target === lightbox) lightbox.close();
+      });
+      lightbox.addEventListener('close', () => {
+        if (lastLightboxTrigger && lastLightboxTrigger.isConnected) lastLightboxTrigger.focus();
+      });
+    }
 
     const tablist = document.getElementById('install-tablist');
     const panels = [...document.querySelectorAll('[data-install-panel]')];
-    const selectInstallTab = selected => {
+    const selectInstallTab = (selected, byUser = false) => {
       if (!selected || !tablist) return;
+      if (byUser) userPickedInstallTab = true;
       const targetKey = selected.dataset.installTab;
       for (const tab of tablist.querySelectorAll('button[role="tab"]')) {
-        tab.setAttribute('aria-selected', String(tab === selected));
+        const isCurrent = tab === selected;
+        tab.setAttribute('aria-selected', String(isCurrent));
+        tab.tabIndex = isCurrent ? 0 : -1;
       }
       for (const panel of panels) {
         panel.hidden = panel.dataset.installPanel !== targetKey;
       }
     };
+    const selectInstallTabByKey = (key, byUser = false) => {
+      if (!tablist) return;
+      const tab = tablist.querySelector('[data-install-tab="' + key + '"]');
+      if (tab) selectInstallTab(tab, byUser);
+    };
     bindTabs(tablist, selectInstallTab);
+
+    for (const switcher of document.querySelectorAll('[data-switch-install-tab]')) {
+      switcher.addEventListener('click', () => {
+        selectInstallTabByKey(switcher.dataset.switchInstallTab, true);
+      });
+    }
 
     const osGroup = document.getElementById('source-os-group');
     const sourceCode = document.getElementById('source-commands');
@@ -403,19 +522,18 @@
     if (platform === 'mac' || platform === 'linux') {
       const unixBtn = document.querySelector('#source-os-group [data-source-os="unix"]');
       if (unixBtn) selectSourceOs(unixBtn);
-      const sourceTab = document.getElementById('tab-source');
-      if (sourceTab) selectInstallTab(sourceTab);
+      selectInstallTabByKey('source', false);
     }
 
     for (const btn of document.querySelectorAll('[data-copy-text]')) {
       btn.addEventListener('click', async () => {
         const text = btn.dataset.copyText || '';
         const copied = await copyText(text);
-        showPopover(btn, copied ? 'Copied' : 'Copy failed');
+        showPopover(btn, copied ? 'Copied' : 'Copy failed', copied);
       });
     }
 
-    hydrateLatestRelease();
+    hydrateLatestRelease(selectInstallTabByKey, platform);
   });
 
   window.addEventListener('storage', event => {

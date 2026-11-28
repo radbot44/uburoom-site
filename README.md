@@ -44,4 +44,4 @@ Drop any `1360x900` dark/light WebP pairs into `public/assets/screenshots/`:
 - `settings-dark.webp` / `settings-light.webp`
 - `permissions-dark.webp` / `permissions-light.webp`
 
-Note: `public/_headers` currently sets `Cache-Control: public, max-age=31536000, immutable` on `/assets/*`. If you swap screenshots in place under the same filenames after going live, scope `immutable` to `/assets/fonts/*` or use versioned filenames so browsers pick up the new images.
+Note: `public/_headers` scopes `immutable` caching to `/assets/fonts/*` and uses a shorter `max-age=3600, stale-while-revalidate=86400` policy for `/assets/screenshots/*` and `/assets/og-card.png`, so swapping screenshots in place updates cleanly.
