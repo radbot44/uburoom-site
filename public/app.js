@@ -12,19 +12,10 @@
     'permissions-dark': '/assets/screenshots/permissions-dark.webp',
     'permissions-light': '/assets/screenshots/permissions-light.webp',
   };
-  const SCREENSHOT_CAPTIONS = {
-    room: {
-      alt: 'uburoom watch room showing synchronized video stage, three Viewers in Friday night, Queue with Auto-play and Auto-queue, and Movies library posters',
-      caption: 'Active room with synchronized playback, 3 Viewers, Queue and Media library.',
-    },
-    settings: {
-      alt: 'uburoom Player settings dialog showing personal UbuPlayer video toggle, local file source, HDR mode, and audio track controls',
-      caption: 'Each Viewer chooses their own UbuPlayer mode, quality, HDR, audio and subtitles.',
-    },
-    permissions: {
-      alt: 'uburoom Room settings permissions table showing Host and Viewer controls for playback and queue actions',
-      caption: 'Room presets and per-action Host vs. Viewer permissions.',
-    },
+  const SCREENSHOT_ALT = {
+    room: 'uburoom watch room showing synchronized video stage, three Viewers in Friday night, Queue with Auto-play and Auto-queue, and Movies library posters',
+    settings: 'uburoom Player settings dialog showing personal UbuPlayer video toggle, local file source, HDR mode, and audio track controls',
+    permissions: 'uburoom Room settings permissions table showing Host and Viewer controls for playback and queue actions',
   };
   const SOURCE_COMMANDS = {
     windows: [
@@ -107,20 +98,22 @@
 
   function renderScreenshot() {
     const img = document.getElementById('preview-shot');
-    const caption = document.getElementById('preview-caption');
     const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxCaption = document.getElementById('lightbox-caption');
+    const ubuplayerImg = document.getElementById('ubuplayer-shot');
     const themeKey = root.dataset.theme === 'light' ? 'light' : 'dark';
     const src = SCREENSHOTS[currentSurface + '-' + themeKey];
-    const meta = SCREENSHOT_CAPTIONS[currentSurface] || SCREENSHOT_CAPTIONS.room;
+    const alt = SCREENSHOT_ALT[currentSurface] || SCREENSHOT_ALT.room;
+    const settingsSrc = SCREENSHOTS['settings-' + themeKey];
 
     if (img && src && img.getAttribute('src') !== src) img.setAttribute('src', src);
-    if (img) img.setAttribute('alt', meta.alt);
-    if (caption) caption.textContent = meta.caption;
+    if (img) img.setAttribute('alt', alt);
 
     if (lightboxImg && src && lightboxImg.getAttribute('src') !== src) lightboxImg.setAttribute('src', src);
-    if (lightboxImg) lightboxImg.setAttribute('alt', meta.alt);
-    if (lightboxCaption) lightboxCaption.textContent = meta.caption;
+    if (lightboxImg) lightboxImg.setAttribute('alt', alt);
+
+    if (ubuplayerImg && settingsSrc && ubuplayerImg.getAttribute('src') !== settingsSrc) {
+      ubuplayerImg.setAttribute('src', settingsSrc);
+    }
   }
 
   function renderAppearance() {
@@ -362,11 +355,6 @@
           const releaseUrl = typeof release.html_url === 'string' ? release.html_url : RELEASES_URL;
           const prefix = release.prerelease ? 'Pre-release' : 'Latest release';
 
-          const tagEl = document.getElementById('release-tag');
-          if (tagEl && tag) {
-            tagEl.textContent = prefix + ' (' + tag + ')';
-          }
-
           const releasePill = document.getElementById('install-release-pill');
           if (releasePill && tag) {
             releasePill.textContent = prefix + ' ' + tag;
@@ -378,7 +366,6 @@
           const zipAsset = findReleaseAsset(assets, /win-x64.*\.zip$/i);
 
           const setupLink = document.getElementById('download-setup-link');
-          const installerBadge = document.getElementById('installer-status-badge');
           const installerUnavailable = document.getElementById('installer-unavailable-note');
 
           if (setupAsset) {
@@ -389,10 +376,6 @@
               setupLink.classList.add('primary');
               setupLink.classList.remove('quiet');
             }
-            if (installerBadge) {
-              installerBadge.textContent = 'Recommended';
-              installerBadge.classList.add('is-recommended');
-            }
             if (installerUnavailable) installerUnavailable.hidden = true;
           } else {
             if (setupLink) {
@@ -402,10 +385,6 @@
               setupLink.classList.remove('primary');
               setupLink.classList.add('quiet');
             }
-            if (installerBadge) {
-              installerBadge.textContent = 'Not in ' + (tag || 'current release');
-              installerBadge.classList.remove('is-recommended');
-            }
             if (installerUnavailable) installerUnavailable.hidden = false;
             if (!userPickedInstallTab && visitorPlatform === 'windows' && zipAsset) {
               selectInstallTabByKey('portable-zip', false);
@@ -413,17 +392,10 @@
           }
 
           const zipLink = document.getElementById('download-zip-link');
-          const zipBadge = document.getElementById('zip-status-badge');
-          if (zipAsset) {
-            if (zipLink) {
-              zipLink.href = zipAsset.browser_download_url;
-              zipLink.title = zipAsset.name;
-              zipLink.textContent = tag ? 'Download portable ZIP (' + tag + ')' : 'Download portable ZIP';
-            }
-            if (zipBadge && !setupAsset) {
-              zipBadge.textContent = 'Available now · ' + (tag || 'Windows 64-bit');
-              zipBadge.classList.add('is-recommended');
-            }
+          if (zipAsset && zipLink) {
+            zipLink.href = zipAsset.browser_download_url;
+            zipLink.title = zipAsset.name;
+            zipLink.textContent = tag ? 'Download portable ZIP (' + tag + ')' : 'Download portable ZIP';
           }
         })
         .catch(() => null);
@@ -442,7 +414,7 @@
 
     const selectPreviewSurface = selected => {
       const next = selected && selected.dataset.previewSurface;
-      if (!next || !SCREENSHOT_CAPTIONS[next]) return;
+      if (!next || !SCREENSHOT_ALT[next]) return;
       currentSurface = next;
       syncPreviewButtons();
       renderScreenshot();
@@ -453,11 +425,13 @@
     const lightbox = document.getElementById('lightbox');
     const previewTrigger = document.getElementById('preview-trigger');
     const expandBtn = document.getElementById('preview-expand-btn');
+    const ubuplayerShotTrigger = document.getElementById('ubuplayer-shot-trigger');
     const lightboxClose = document.getElementById('lightbox-close');
     let lastLightboxTrigger = null;
 
-    const openLightbox = trigger => {
+    const openLightbox = (trigger, surface) => {
       if (!lightbox || typeof lightbox.showModal !== 'function') return;
+      if (surface && SCREENSHOT_ALT[surface]) currentSurface = surface;
       lastLightboxTrigger = trigger || previewTrigger;
       renderScreenshot();
       syncPreviewButtons();
@@ -466,6 +440,9 @@
 
     if (previewTrigger) previewTrigger.addEventListener('click', () => openLightbox(previewTrigger));
     if (expandBtn) expandBtn.addEventListener('click', () => openLightbox(expandBtn));
+    if (ubuplayerShotTrigger) {
+      ubuplayerShotTrigger.addEventListener('click', () => openLightbox(ubuplayerShotTrigger, 'settings'));
+    }
     if (lightboxClose && lightbox) lightboxClose.addEventListener('click', () => lightbox.close());
     if (lightbox) {
       lightbox.addEventListener('click', event => {

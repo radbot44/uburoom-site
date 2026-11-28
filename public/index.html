@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#101217" />
     <meta name="darkreader-lock" />
-    <title>uburoom — Watch together, in sync</title>
+    <title>uburoom — Watch together from your own library</title>
     <meta
       name="description"
-      content="Free, open-source, self-hosted watch parties for Plex, Jellyfin, local folders and YouTube. Watch together in your browser or directly inside Discord."
+      content="Self-hosted watch parties for Plex, Jellyfin, local folders, and YouTube. Friends join in a browser or inside Discord, locked to the same timeline."
     />
     <link rel="canonical" href="https://uburoom.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="uburoom" />
     <meta property="og:url" content="https://uburoom.com/" />
-    <meta property="og:title" content="uburoom — Watch together, in sync" />
+    <meta property="og:title" content="uburoom — Watch together from your own library" />
     <meta
       property="og:description"
-      content="Free, open-source, self-hosted watch parties for Plex, Jellyfin, local folders and YouTube. Watch together in your browser or directly inside Discord."
+      content="Self-hosted watch parties for Plex, Jellyfin, local folders, and YouTube. Friends join in a browser or inside Discord, locked to the same timeline."
     />
     <meta property="og:image" content="https://uburoom.com/assets/og-card.png" />
     <meta property="og:image:width" content="1200" />
@@ -27,10 +27,10 @@
       content="uburoom watch room showing synchronized playback, viewers, queue, and media library"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="uburoom — Watch together, in sync" />
+    <meta name="twitter:title" content="uburoom — Watch together from your own library" />
     <meta
       name="twitter:description"
-      content="Free, open-source, self-hosted watch parties for Plex, Jellyfin, local folders and YouTube. Watch together in your browser or directly inside Discord."
+      content="Self-hosted watch parties for Plex, Jellyfin, local folders, and YouTube. Friends join in a browser or inside Discord, locked to the same timeline."
     />
     <meta name="twitter:image" content="https://uburoom.com/assets/og-card.png" />
     <link rel="preload" href="/assets/fonts/UburoomSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
@@ -135,6 +135,29 @@
         <path d="M11.5 3a17 17 0 0 0 0 18" />
         <path d="M12.5 3a17 17 0 0 1 0 18" />
       </symbol>
+      <symbol id="icon-player-play" viewBox="0 0 24 24">
+        <path d="M7 4v16l13 -8z" />
+      </symbol>
+      <symbol id="icon-sun-high" viewBox="0 0 24 24">
+        <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+        <path d="M12 4v1" />
+        <path d="M12 19v1" />
+        <path d="M4 12h1" />
+        <path d="M19 12h1" />
+        <path d="M6.34 6.34l.71 .71" />
+        <path d="M16.95 16.95l.71 .71" />
+        <path d="M6.34 17.66l.71 -.71" />
+        <path d="M16.95 7.05l.71 -.71" />
+      </symbol>
+      <symbol id="icon-volume" viewBox="0 0 24 24">
+        <path d="M15 8a5 5 0 0 1 0 8" />
+        <path d="M17.7 5a9 9 0 0 1 0 14" />
+        <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" />
+      </symbol>
+      <symbol id="icon-device-laptop" viewBox="0 0 24 24">
+        <path d="M3 19l18 0" />
+        <path d="M5 6m0 1a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z" />
+      </symbol>
     </svg>
 
     <div class="site-shell">
@@ -145,6 +168,7 @@
         <nav class="site-nav" aria-label="Primary">
           <a class="nav-link" href="#how-it-works">How it works</a>
           <a class="nav-link" href="#features">Features</a>
+          <a class="nav-link" href="#ubuplayer">UbuPlayer</a>
           <a class="nav-link" href="https://github.com/radbot44/uburoom#documentation" target="_blank" rel="noopener noreferrer">Docs</a>
           <a class="nav-link" href="https://github.com/radbot44/uburoom" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
@@ -172,19 +196,15 @@
 
       <main id="main-content" class="site-main">
         <section class="hero" aria-labelledby="intro-title">
-          <p class="hero-eyebrow">FREE &middot; OPEN SOURCE &middot; SELF-HOSTED</p>
-          <h1 id="intro-title" class="hero-title">
-            Watch together, <span class="hero-accent">in sync.</span>
-          </h1>
+          <h1 id="intro-title" class="hero-title">Watch together from your own library</h1>
           <p class="hero-lead">
-            Bring your friends together for movie nights, wherever they are. Watch from your own media library in your
-            browser or directly inside Discord.
+            Free, open-source watch parties for Plex, Jellyfin, local folders, and YouTube. Friends join in a browser or
+            inside Discord, locked to the same timeline.
           </p>
           <div class="hero-actions">
-            <a class="primary hero-cta" href="#install">Get uburoom</a>
+            <a class="primary hero-cta" href="#install">Download uburoom</a>
             <a class="quiet hero-cta" href="#how-it-works">How it works</a>
           </div>
-          <p class="hero-subnote">One server. Everyone in sync. No subscription.</p>
           <div class="source-strip" aria-label="Supported media sources and surfaces">
             <span class="source-chip">
               <img src="/assets/plex-icon.png" width="16" height="16" alt="" />
@@ -214,17 +234,14 @@
         <section id="showcase" class="showcase" aria-label="Application preview">
           <div class="preview-bar">
             <div id="preview-surface-group" class="watch-segmented" role="group" aria-label="App preview surface">
-              <button type="button" class="group-button" data-preview-surface="room" aria-pressed="true">Watch together</button>
-              <button type="button" class="group-button" data-preview-surface="settings" aria-pressed="false">Personal playback</button>
-              <button type="button" class="group-button" data-preview-surface="permissions" aria-pressed="false">Room controls</button>
+              <button type="button" class="group-button" data-preview-surface="room" aria-pressed="true">Watch room</button>
+              <button type="button" class="group-button" data-preview-surface="settings" aria-pressed="false">Player settings</button>
+              <button type="button" class="group-button" data-preview-surface="permissions" aria-pressed="false">Permissions</button>
             </div>
-            <div class="preview-meta">
-              <span id="preview-caption" class="preview-caption">Active room with synchronized playback, 3 Viewers, Queue and Media library.</span>
-              <button id="preview-expand-btn" type="button" class="quiet preview-expand-btn" aria-label="Expand screenshot">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-expand"></use></svg>
-                <span>Expand</span>
-              </button>
-            </div>
+            <button id="preview-expand-btn" type="button" class="quiet preview-expand-btn" aria-label="Expand screenshot">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-expand"></use></svg>
+              <span>Expand</span>
+            </button>
           </div>
 
           <figure class="preview-frame">
@@ -242,35 +259,22 @@
                 height="900"
                 alt="uburoom watch room showing synchronized video stage, three Viewers in Friday night, Queue with Auto-play and Auto-queue, and Movies library posters"
               />
-              <span class="preview-zoom-hint" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><use href="#icon-expand"></use></svg>
-                <span>Click to expand</span>
-              </span>
             </button>
           </figure>
-
-          <p class="status-line hint">
-            <span id="release-tag">Pre-release</span> &middot; Active development &mdash; open checks and release gates
-            are tracked in
-            <a class="text-link" href="https://github.com/radbot44/uburoom/blob/main/docs/testing.md" target="_blank" rel="noopener noreferrer">testing status</a>
-            and
-            <a class="text-link" href="https://github.com/radbot44/uburoom/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">roadmap</a>.
-          </p>
         </section>
 
         <section id="how-it-works" class="section" aria-labelledby="how-title">
           <div class="section-header">
-            <h2 id="how-title" class="section-title">One host. Everyone watching.</h2>
+            <h2 id="how-title" class="section-title">How it works</h2>
             <p class="section-lead">
-              Only one person runs uburoom. Everyone else joins with a browser link or right inside a Discord voice
-              channel&mdash;nothing to install.
+              Only one person runs uburoom. Everyone else opens a link in their browser or joins the Discord Activity.
             </p>
           </div>
 
           <div class="architecture-card">
             <div class="arch-diagram" aria-label="How uburoom connects your media sources to friends in browsers and Discord">
               <div class="arch-column">
-                <div class="arch-col-label">Media sources</div>
+                <div class="arch-col-label">Your sources</div>
                 <div class="arch-node">
                   <img src="/assets/plex-icon.png" width="18" height="18" alt="" />
                   <span>Plex</span>
@@ -301,7 +305,7 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-server"></use></svg>
                   <strong>uburoom</strong>
                 </div>
-                <span class="arch-hub-label">Your server</span>
+                <span class="arch-hub-label">Runs on your machine</span>
               </div>
 
               <svg class="arch-wires arch-wires-right" viewBox="0 0 96 260" fill="none" aria-hidden="true">
@@ -311,7 +315,7 @@
               </svg>
 
               <div class="arch-column">
-                <div class="arch-col-label">In sync</div>
+                <div class="arch-col-label">Everyone else</div>
                 <div class="arch-node arch-viewer">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-globe"></use></svg>
                   <div class="arch-viewer-copy">
@@ -344,38 +348,34 @@
                   <svg viewBox="0 0 24 24"><use href="#icon-download"></use></svg>
                 </span>
                 <h3>1. Install</h3>
-                <p>Run uburoom on your computer or home server.</p>
+                <p>Run uburoom on a PC or home server.</p>
               </li>
               <li class="how-step">
                 <span class="how-step-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><use href="#icon-folder"></use></svg>
                 </span>
-                <h3>2. Connect</h3>
-                <p>Add Plex, Jellyfin, local folders, or YouTube in the setup wizard.</p>
+                <h3>2. Connect your media</h3>
+                <p>Point it at Plex, Jellyfin, local folders, or YouTube in the setup wizard.</p>
               </li>
               <li class="how-step">
                 <span class="how-step-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><use href="#icon-users"></use></svg>
                 </span>
-                <h3>3. Invite</h3>
-                <p>Share a room link or launch together inside a Discord voice channel.</p>
+                <h3>3. Share a room</h3>
+                <p>Send an invite link or launch it in a Discord voice channel.</p>
               </li>
             </ol>
           </div>
 
           <p class="section-note hint">
-            Watching with friends outside your home network requires remote access over HTTPS &mdash; see the
+            Watching with friends outside your home network requires a public HTTPS address. See the
             <a class="text-link" href="https://github.com/radbot44/uburoom/blob/main/docs/remote-access.md" target="_blank" rel="noopener noreferrer">remote access guide</a>.
           </p>
         </section>
 
         <section id="features" class="section" aria-labelledby="features-title">
           <div class="section-header">
-            <h2 id="features-title" class="section-title">Built for movie nights, not just playback sync.</h2>
-            <p class="section-lead">
-              Shared timeline control, Discord integration, personal player settings, and room tools in one self-hosted
-              app.
-            </p>
+            <h2 id="features-title" class="section-title">What it does</h2>
           </div>
 
           <div class="feature-grid">
@@ -383,10 +383,10 @@
               <span class="feature-symbol" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><use href="#icon-clock-play"></use></svg>
               </span>
-              <h3>Stay in sync</h3>
+              <h3>Synced rooms and queues</h3>
               <p>
-                Everyone watches the same moment together, with shared pause, seek, and queue. Late arrivals catch up
-                automatically.
+                Pause, seek, and queue changes stay locked across the room. Anyone joining late jumps straight to the
+                right spot.
               </p>
             </article>
 
@@ -394,10 +394,10 @@
               <span class="feature-symbol feature-symbol-discord" aria-hidden="true">
                 <img src="/assets/discord-symbol-white.svg" width="20" height="15" alt="" />
               </span>
-              <h3>Watch inside Discord</h3>
+              <h3>Native Discord Activity</h3>
               <p>
-                Turn your existing voice channel into a theater with a native Discord Activity, plus optional room posts
-                and scheduled watch nights.
+                Watch inside a Discord voice channel instead of fighting screen-share compression. Post rooms and
+                schedule watch nights directly in your server.
               </p>
             </article>
 
@@ -405,10 +405,10 @@
               <span class="feature-symbol" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><use href="#icon-sliders"></use></svg>
               </span>
-              <h3>Your own playback settings</h3>
+              <h3>Per-viewer player settings</h3>
               <p>
-                Each viewer chooses their own volume, quality, audio tracks, and subtitles without affecting the room,
-                with optional Plex watch-state sync.
+                Everyone sets their own volume, quality, audio track, and subtitles without touching anyone else's
+                stream. Optional Plex watch-state sync is per person too.
               </p>
             </article>
 
@@ -416,10 +416,10 @@
               <span class="feature-symbol" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><use href="#icon-sparkles"></use></svg>
               </span>
-              <h3>Make a night of it</h3>
+              <h3>Room tools</h3>
               <p>
-                Run readiness checks and polls, post room announcements, and keep a persistent queue with auto-play and
-                auto-queue between episodes.
+                Run readiness checks before hitting play, put the next pick to a poll, post announcements, and let
+                auto-queue line up the next episode.
               </p>
             </article>
 
@@ -427,10 +427,10 @@
               <span class="feature-symbol" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><use href="#icon-stack"></use></svg>
               </span>
-              <h3>One media library</h3>
+              <h3>All your sources in one library</h3>
               <p>
-                Browse Plex, Jellyfin, local folders, and YouTube from a single library view. uburoom converts video and
-                renders subtitles when a browser needs them.
+                Browse Plex, Jellyfin, local folders, and YouTube together. uburoom handles transcoding and subtitle
+                rendering when a browser can't play a file directly.
               </p>
             </article>
 
@@ -438,26 +438,106 @@
               <span class="feature-symbol" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><use href="#icon-shield"></use></svg>
               </span>
-              <h3>Your server, your rules</h3>
+              <h3>Access and permissions</h3>
               <p>
-                Decide who gets in, switch between public and private rooms, invite guests, and configure per-action
-                Host and Viewer permissions.
+                Keep rooms public or invite-only, let guests in with a room link, and decide which playback or queue
+                actions belong to hosts vs. viewers.
               </p>
             </article>
           </div>
         </section>
 
+        <section id="ubuplayer" class="section" aria-labelledby="ubuplayer-title">
+          <div class="section-header">
+            <h2 id="ubuplayer-title" class="section-title">UbuPlayer</h2>
+            <p class="section-lead">
+              Browsers choke on MKV files, surround audio, and HDR. uburoom includes UbuPlayer, a built-in browser
+              player that decodes them on each viewer's device so your server doesn't have to transcode everything.
+            </p>
+          </div>
+
+          <div class="ubuplayer-card">
+            <div class="ubuplayer-list">
+              <div class="ubuplayer-item">
+                <span class="how-step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-player-play"></use></svg>
+                </span>
+                <div>
+                  <h3>Direct container playback</h3>
+                  <p>
+                    Plays MKV, MP4, and WebM directly in the browser, keeping original video quality and taking load off
+                    your server.
+                  </p>
+                </div>
+              </div>
+
+              <div class="ubuplayer-item">
+                <span class="how-step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-sun-high"></use></svg>
+                </span>
+                <div>
+                  <h3>HDR and Dolby Vision</h3>
+                  <p>
+                    Outputs HDR on supported displays and tone-maps HDR and Dolby Vision cleanly on SDR monitors.
+                  </p>
+                </div>
+              </div>
+
+              <div class="ubuplayer-item">
+                <span class="how-step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-volume"></use></svg>
+                </span>
+                <div>
+                  <h3>Surround sound, Dialogue, and Night modes</h3>
+                  <p>
+                    Decodes 5.1 and 7.1 tracks in the browser, with live Dialogue boost and Night mode when you don't
+                    want loud effects waking the house.
+                  </p>
+                </div>
+              </div>
+
+              <div class="ubuplayer-item">
+                <span class="how-step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-device-laptop"></use></svg>
+                </span>
+                <div>
+                  <h3>Sync a local copy</h3>
+                  <p>
+                    Already have the file on your machine? Pick it in UbuPlayer to watch locally while staying locked to
+                    the room.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="ubuplayer-frame">
+              <button
+                id="ubuplayer-shot-trigger"
+                type="button"
+                class="preview-trigger"
+                aria-label="Open full-size UbuPlayer settings screenshot"
+              >
+                <img
+                  id="ubuplayer-shot"
+                  class="preview-shot"
+                  src="/assets/screenshots/settings-dark.webp"
+                  width="1360"
+                  height="900"
+                  alt="UbuPlayer settings showing Use UbuPlayer toggle, local file source picker, HDR mode, audio track selector, and Normal, Dialogue, and Night audio modes"
+                />
+              </button>
+            </figure>
+          </div>
+        </section>
+
         <section id="install" class="section" aria-labelledby="install-title">
           <div class="section-header section-header-row">
-            <div>
-              <h2 id="install-title" class="watch-panel-heading">
-                <span class="watch-panel-symbol" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><use href="#icon-download"></use></svg>
-                </span>
-                <span class="watch-panel-title">Get uburoom</span>
-              </h2>
-              <p class="section-lead">You need a computer or server that stays on and at least one media source.</p>
-            </div>
+            <h2 id="install-title" class="watch-panel-heading">
+              <span class="watch-panel-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="#icon-download"></use></svg>
+              </span>
+              <span class="watch-panel-title">Download</span>
+            </h2>
             <a id="install-release-pill" class="release-pill" href="https://github.com/radbot44/uburoom/releases" target="_blank" rel="noopener noreferrer">
               View releases
             </a>
@@ -480,17 +560,12 @@
             </div>
 
             <div id="panel-win" role="tabpanel" aria-labelledby="tab-win" class="setup-panel install-panel" data-install-panel="windows-installer">
-              <div class="install-panel-head">
-                <div>
-                  <h3 class="install-panel-title">Windows 64-bit Installer</h3>
-                  <p class="install-panel-sub">Everything you need, included &mdash; no separate runtime install or administrator prompt.</p>
-                </div>
-                <span id="installer-status-badge" class="install-badge">Checking latest release&hellip;</span>
-              </div>
+              <h3 class="install-panel-title">Windows 64-bit Installer</h3>
+              <p class="install-panel-sub">Includes Node.js, FFmpeg, and the tray launcher. No admin prompt needed.</p>
 
               <div id="installer-unavailable-note" class="install-notice" hidden>
                 <p>
-                  The Windows installer is not included in the latest published release yet. Use the
+                  The Windows installer isn't in the latest published release yet. Use the
                   <button type="button" class="inline-action-link" data-switch-install-tab="portable-zip">Portable ZIP</button>
                   for now, or check GitHub Releases for upcoming builds.
                 </p>
@@ -506,18 +581,12 @@
                 <a id="download-setup-link" class="primary" href="https://github.com/radbot44/uburoom/releases" target="_blank" rel="noopener noreferrer">
                   View GitHub Releases
                 </a>
-                <span class="hint">Bundles Node.js, FFmpeg, and the system tray launcher.</span>
               </div>
             </div>
 
             <div id="panel-zip" role="tabpanel" aria-labelledby="tab-zip" class="setup-panel install-panel" data-install-panel="portable-zip" hidden>
-              <div class="install-panel-head">
-                <div>
-                  <h3 class="install-panel-title">Windows 64-bit Portable ZIP</h3>
-                  <p class="install-panel-sub">Unzip and run with no installation step. Bundles Node.js, FFmpeg, and the tray launcher.</p>
-                </div>
-                <span id="zip-status-badge" class="install-badge">Windows 64-bit</span>
-              </div>
+              <h3 class="install-panel-title">Windows 64-bit Portable ZIP</h3>
+              <p class="install-panel-sub">Unzip and run with no installer. Includes Node.js, FFmpeg, and the tray launcher.</p>
 
               <ol class="install-steps">
                 <li>Download and unzip the archive.</li>
@@ -529,20 +598,12 @@
                 <a id="download-zip-link" class="primary" href="https://github.com/radbot44/uburoom/releases" target="_blank" rel="noopener noreferrer">
                   Download portable ZIP
                 </a>
-                <a class="quiet" href="https://github.com/radbot44/uburoom/releases" target="_blank" rel="noopener noreferrer">
-                  All releases
-                </a>
               </div>
             </div>
 
             <div id="panel-docker" role="tabpanel" aria-labelledby="tab-docker" class="setup-panel install-panel" data-install-panel="docker" hidden>
-              <div class="install-panel-head">
-                <div>
-                  <h3 class="install-panel-title">Docker Compose</h3>
-                  <p class="install-panel-sub">Mounts <code>config/</code> for settings, certificates, and SQLite data, plus <code>secrets/</code> for the encryption key.</p>
-                </div>
-                <span class="install-badge">Linux &middot; Docker Desktop</span>
-              </div>
+              <h3 class="install-panel-title">Docker Compose</h3>
+              <p class="install-panel-sub">Mounts <code>config/</code> for settings, certs, and SQLite data, plus <code>secrets/</code> for the encryption key.</p>
 
               <div class="command-dock">
                 <pre class="command-pre">git clone https://github.com/radbot44/uburoom.git
@@ -574,7 +635,7 @@ docker logs uburoom</pre>
               <div class="source-toolbar">
                 <div>
                   <h3 class="install-panel-title">Run from source</h3>
-                  <p class="install-panel-sub">Requires Node.js 22.13.0 or later and FFmpeg.</p>
+                  <p class="install-panel-sub">Needs Node.js 22.13+ and FFmpeg.</p>
                 </div>
                 <div id="source-os-group" class="watch-segmented" role="group" aria-label="Operating system">
                   <button type="button" class="group-button" data-source-os="windows" aria-pressed="true">Windows</button>
@@ -598,7 +659,7 @@ cd uburoom
               </div>
               <p class="hint">
                 Open the setup wizard link printed on first launch. Run <code>.\doctor.bat</code> or <code>npm run doctor</code>
-                any time to verify your setup.
+                any time to check your setup.
               </p>
               <div class="install-actions">
                 <a class="quiet" href="https://github.com/radbot44/uburoom/blob/main/docs/development.md" target="_blank" rel="noopener noreferrer">Development docs</a>
@@ -609,60 +670,58 @@ cd uburoom
 
         <section id="faq" class="section" aria-labelledby="faq-title">
           <div class="section-header">
-            <h2 id="faq-title" class="section-title">Frequently asked questions</h2>
+            <h2 id="faq-title" class="section-title">Common questions</h2>
           </div>
 
           <div class="faq-list">
             <details class="faq-item">
               <summary class="faq-summary">
-                <span>Do my friends need to install anything or have a Plex Pass?</span>
+                <span>Do my friends need to install anything or have Plex Pass?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
               </summary>
               <div class="faq-body">
                 <p>
-                  No. Only the person hosting uburoom installs it. Friends join in their browser or inside a Discord
-                  voice channel, and they do not need Plex Pass or their own media server.
+                  No. Only the host runs uburoom. Friends watch in a browser or inside a Discord voice channel, with no
+                  Plex Pass or media server of their own.
                 </p>
               </div>
             </details>
 
             <details class="faq-item">
               <summary class="faq-summary">
-                <span>How much does uburoom cost?</span>
+                <span>Is it free?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
               </summary>
               <div class="faq-body">
                 <p>
-                  Nothing. uburoom is free, open-source software licensed under GPL-3.0-only. There is no subscription,
-                  no account tier, and no hosted service in the middle.
+                  Yes. uburoom is free, open-source software (GPL-3.0-only) with no subscription and no hosted service.
                 </p>
               </div>
             </details>
 
             <details class="faq-item">
               <summary class="faq-summary">
-                <span>Can friends join from outside my home network?</span>
+                <span>Can friends watch from outside my home network?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
               </summary>
               <div class="faq-body">
                 <p>
-                  Yes. To watch with people outside your LAN, expose your uburoom server over a public HTTPS address
-                  using a reverse proxy or tunnel. See the
+                  Yes, once your server has a public HTTPS address via a reverse proxy or tunnel. The
                   <a class="text-link" href="https://github.com/radbot44/uburoom/blob/main/docs/remote-access.md" target="_blank" rel="noopener noreferrer">remote access guide</a>
-                  for step-by-step options.
+                  covers the supported setups.
                 </p>
               </div>
             </details>
 
             <details class="faq-item">
               <summary class="faq-summary">
-                <span>Do guests need an account to watch?</span>
+                <span>Do friends need an account?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
               </summary>
               <div class="faq-body">
                 <p>
-                  Only if you want them to. You can let in members of your Plex, Jellyfin, or Discord servers, create
-                  uburoom accounts, or share room invite links for temporary guests. See
+                  Only if you want them to. You can admit Plex, Jellyfin, or Discord server members, create uburoom
+                  accounts, or share temporary guest links to a room. See
                   <a class="text-link" href="https://github.com/radbot44/uburoom/blob/main/docs/accounts-and-access.md" target="_blank" rel="noopener noreferrer">accounts &amp; access</a>.
                 </p>
               </div>
@@ -670,14 +729,14 @@ cd uburoom
 
             <details class="faq-item">
               <summary class="faq-summary">
-                <span>What do I need to host uburoom?</span>
+                <span>What do I need to host it?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
               </summary>
               <div class="faq-body">
                 <p>
-                  A computer or server that stays on while you watch and at least one media source (Plex, Jellyfin,
-                  local video folders, or YouTube). Windows builds include Node.js and FFmpeg; Docker and source builds
-                  run on Linux and macOS as well.
+                  A computer or server that stays on while you watch and at least one media source (Plex, Jellyfin, a
+                  video folder, or YouTube). Windows builds bundle Node.js and FFmpeg; Docker and source installs run on
+                  Linux and macOS.
                 </p>
               </div>
             </details>
@@ -708,13 +767,13 @@ cd uburoom
       </footer>
     </div>
 
-    <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption">
+    <dialog id="lightbox" class="lightbox" aria-label="Full-size screenshot preview">
       <div class="lightbox-surface">
         <div class="lightbox-bar">
           <div id="lightbox-surface-group" class="watch-segmented" role="group" aria-label="Switch expanded preview">
-            <button type="button" class="group-button" data-preview-surface="room" aria-pressed="true">Watch together</button>
-            <button type="button" class="group-button" data-preview-surface="settings" aria-pressed="false">Personal playback</button>
-            <button type="button" class="group-button" data-preview-surface="permissions" aria-pressed="false">Room controls</button>
+            <button type="button" class="group-button" data-preview-surface="room" aria-pressed="true">Watch room</button>
+            <button type="button" class="group-button" data-preview-surface="settings" aria-pressed="false">Player settings</button>
+            <button type="button" class="group-button" data-preview-surface="permissions" aria-pressed="false">Permissions</button>
           </div>
           <button id="lightbox-close" type="button" class="quiet lightbox-close" aria-label="Close preview">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"></use></svg>
@@ -724,7 +783,6 @@ cd uburoom
         <div class="lightbox-stage">
           <img id="lightbox-img" class="lightbox-img" src="/assets/screenshots/room-dark.webp" width="1360" height="900" alt="" />
         </div>
-        <p id="lightbox-caption" class="lightbox-caption hint"></p>
       </div>
     </dialog>
   </body>
