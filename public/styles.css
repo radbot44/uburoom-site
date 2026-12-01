@@ -441,7 +441,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: var(--space-10);
     margin-bottom: var(--space-12);
   }
@@ -509,7 +509,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: var(--space-10);
     padding: var(--space-12) var(--space-16);
     border-bottom: var(--space-1) solid var(--border);
@@ -1343,23 +1343,6 @@
     }
     .room-share-dock-btn {
       align-self: flex-end;
-    }
-    .preview-bar .watch-segmented,
-    .lightbox-bar .watch-segmented {
-      width: 100%;
-      flex-wrap: wrap;
-    }
-    .preview-bar .watch-segmented .group-button,
-    .lightbox-bar .watch-segmented .group-button {
-      flex: 1 1 0;
-      min-width: 0;
-      padding: var(--space-6) var(--space-6);
-      font-size: var(--font-size-12);
-      line-height: 1.25;
-      text-align: center;
-    }
-    .preview-expand-btn {
-      margin-left: auto;
     }
     .hero-actions {
       flex-direction: column;

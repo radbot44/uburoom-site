@@ -36,12 +36,21 @@ Alternatively, connect the GitHub repository to **Cloudflare Workers & Pages -> 
 
 Attach `uburoom.com` (and optionally `www.uburoom.com`) either in **Cloudflare Dashboard -> Workers & Pages -> `uburoom-site` -> Settings -> Domains & Routes -> Add -> Custom domain**, or by uncommenting the `routes` block in `wrangler.jsonc`.
 
-## Swap in captures from your own Plex library (optional)
+## Refresh the room screenshot
+
+Use a sibling `uburoom` checkout with its dependencies installed, Playwright, Chrome, and FFmpeg on PATH. Pass browser-playable copies of the two films and optionally the time in seconds to capture from *The General* (default 680).
+
+```sh
+node scripts/capture-room.cjs "/path/to/The General.mp4" "/path/to/The High Sign.mp4" 680
+```
+
+The script creates a temporary local server and three accounts. It writes both 1360×900 WebP captures to `public/assets/screenshots/`.
+
+## Swap in existing captures
 
 Drop any `1360x900` dark/light WebP pairs into `public/assets/screenshots/`:
 
 - `room-dark.webp` / `room-light.webp`
 - `settings-dark.webp` / `settings-light.webp`
-- `permissions-dark.webp` / `permissions-light.webp`
 
 Note: `public/_headers` scopes `immutable` caching to `/assets/fonts/*` and uses a shorter `max-age=3600, stale-while-revalidate=86400` policy for `/assets/screenshots/*` and `/assets/og-card.png`, so swapping screenshots in place updates cleanly.

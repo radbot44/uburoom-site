@@ -194,8 +194,8 @@
         <section class="hero" aria-labelledby="intro-title">
           <h1 id="intro-title" class="hero-title">Watch together from your own library</h1>
           <p class="hero-lead">
-            Free, open-source watch parties for Plex, Jellyfin, local folders, and YouTube. Friends join in a browser or
-            inside Discord, locked to the same timeline.
+            Free, open-source watch parties you host yourself. Friends join in their browser or Discord.
+            When you pause, everyone pauses.
           </p>
           <div class="hero-actions">
             <a class="primary hero-cta" href="#install">Download uburoom</a>
@@ -229,11 +229,6 @@
 
         <section id="showcase" class="showcase" aria-label="Application preview">
           <div class="preview-bar">
-            <div id="preview-surface-group" class="watch-segmented" role="group" aria-label="App preview surface">
-              <button type="button" class="group-button" data-preview-surface="room" aria-pressed="true">Watch room</button>
-              <button type="button" class="group-button" data-preview-surface="settings" aria-pressed="false">Player settings</button>
-              <button type="button" class="group-button" data-preview-surface="permissions" aria-pressed="false">Permissions</button>
-            </div>
             <button id="preview-expand-btn" type="button" class="quiet preview-expand-btn" aria-label="Expand screenshot">
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-expand"></use></svg>
               <span>Expand</span>
@@ -253,7 +248,7 @@
                 src="/assets/screenshots/room-dark.webp"
                 width="1360"
                 height="900"
-                alt="uburoom watch room showing synchronized video stage, three Viewers in Friday night, Queue with Auto-play and Auto-queue, and Movies library posters"
+                alt="Igor, Pluto, and Verne watch The General in the Friday night room, with The High Sign next in the queue"
               />
             </button>
           </figure>
@@ -599,7 +594,7 @@
 
             <div id="panel-docker" role="tabpanel" aria-labelledby="tab-docker" class="setup-panel install-panel" data-install-panel="docker" hidden>
               <h3 class="install-panel-title">Docker Compose</h3>
-              <p class="install-panel-sub">Mounts <code>config/</code> for settings, certs, and SQLite data, plus <code>secrets/</code> for the encryption key.</p>
+              <p class="install-panel-sub">Already run Docker on your home server? Add uburoom alongside your other containers.</p>
 
               <div class="command-dock">
                 <pre class="command-pre">git clone https://github.com/radbot44/uburoom.git
@@ -766,11 +761,6 @@ cd uburoom
     <dialog id="lightbox" class="lightbox" aria-label="Full-size screenshot preview">
       <div class="lightbox-surface">
         <div class="lightbox-bar">
-          <div id="lightbox-surface-group" class="watch-segmented" role="group" aria-label="Switch expanded preview">
-            <button type="button" class="group-button" data-preview-surface="room" aria-pressed="true">Watch room</button>
-            <button type="button" class="group-button" data-preview-surface="settings" aria-pressed="false">Player settings</button>
-            <button type="button" class="group-button" data-preview-surface="permissions" aria-pressed="false">Permissions</button>
-          </div>
           <button id="lightbox-close" type="button" class="quiet lightbox-close" aria-label="Close preview">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"></use></svg>
             <span>Close</span>

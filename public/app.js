@@ -9,13 +9,10 @@
     'room-light': '/assets/screenshots/room-light.webp',
     'settings-dark': '/assets/screenshots/settings-dark.webp',
     'settings-light': '/assets/screenshots/settings-light.webp',
-    'permissions-dark': '/assets/screenshots/permissions-dark.webp',
-    'permissions-light': '/assets/screenshots/permissions-light.webp',
   };
   const SCREENSHOT_ALT = {
-    room: 'uburoom watch room showing synchronized video stage, three Viewers in Friday night, Queue with Auto-play and Auto-queue, and Movies library posters',
+    room: 'Igor, Pluto, and Verne watch The General in the Friday night room, with The High Sign next in the queue',
     settings: 'uburoom Player settings dialog showing personal UbuPlayer video toggle, local file source, HDR mode, and audio track controls',
-    permissions: 'uburoom Room settings permissions table showing Host and Viewer controls for playback and queue actions',
   };
   const SOURCE_COMMANDS = {
     windows: [
@@ -88,14 +85,6 @@
     return brandCache.get(key);
   }
 
-  function syncPreviewButtons() {
-    for (const btn of document.querySelectorAll('[data-preview-surface]')) {
-      const isSelected = btn.dataset.previewSurface === currentSurface;
-      btn.setAttribute('aria-pressed', String(isSelected));
-      btn.tabIndex = isSelected ? 0 : -1;
-    }
-  }
-
   function renderScreenshot() {
     const img = document.getElementById('preview-shot');
     const lightboxImg = document.getElementById('lightbox-img');
@@ -105,8 +94,8 @@
     const alt = SCREENSHOT_ALT[currentSurface] || SCREENSHOT_ALT.room;
     const settingsSrc = SCREENSHOTS['settings-' + themeKey];
 
-    if (img && src && img.getAttribute('src') !== src) img.setAttribute('src', src);
-    if (img) img.setAttribute('alt', alt);
+    const roomSrc = SCREENSHOTS['room-' + themeKey];
+    if (img && img.getAttribute('src') !== roomSrc) img.setAttribute('src', roomSrc);
 
     if (lightboxImg && src && lightboxImg.getAttribute('src') !== src) lightboxImg.setAttribute('src', src);
     if (lightboxImg) lightboxImg.setAttribute('alt', alt);
@@ -412,16 +401,6 @@
       });
     }
 
-    const selectPreviewSurface = selected => {
-      const next = selected && selected.dataset.previewSurface;
-      if (!next || !SCREENSHOT_ALT[next]) return;
-      currentSurface = next;
-      syncPreviewButtons();
-      renderScreenshot();
-    };
-    bindSegmented(document.getElementById('preview-surface-group'), selectPreviewSurface);
-    bindSegmented(document.getElementById('lightbox-surface-group'), selectPreviewSurface);
-
     const lightbox = document.getElementById('lightbox');
     const previewTrigger = document.getElementById('preview-trigger');
     const expandBtn = document.getElementById('preview-expand-btn');
@@ -429,12 +408,11 @@
     const lightboxClose = document.getElementById('lightbox-close');
     let lastLightboxTrigger = null;
 
-    const openLightbox = (trigger, surface) => {
+    const openLightbox = (trigger, surface = 'room') => {
       if (!lightbox || typeof lightbox.showModal !== 'function') return;
-      if (surface && SCREENSHOT_ALT[surface]) currentSurface = surface;
+      currentSurface = surface;
       lastLightboxTrigger = trigger || previewTrigger;
       renderScreenshot();
-      syncPreviewButtons();
       if (!lightbox.open) lightbox.showModal();
     };
 
