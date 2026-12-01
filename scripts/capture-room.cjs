@@ -3,13 +3,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const { chromium } = require('playwright');
 const { tmpdir } = require('node:os');
 const { randomUUID } = require('node:crypto');
-const { createApp } = require('../../uburoom/server/app');
-const { createCertificate } = require('../../uburoom/server/local-tls');
-const { validateSources } = require('../../uburoom/server/sources');
-const { findOnPath } = require('../../uburoom/server/media-tools');
 
 const films = [
   { title: 'The General', year: 1926, file: process.argv[2], poster: process.argv[4] },
@@ -19,6 +14,11 @@ const captureTime = Number(process.argv[6] || 680);
 const output = path.resolve(__dirname, '../public/assets/screenshots');
 
 async function capture() {
+  const { chromium } = require('playwright');
+  const { createApp } = require('../../uburoom/server/app');
+  const { createCertificate } = require('../../uburoom/server/local-tls');
+  const { validateSources } = require('../../uburoom/server/sources');
+  const { findOnPath } = require('../../uburoom/server/media-tools');
   for (const { file, poster } of films) {
     fs.accessSync(file);
     fs.accessSync(poster);
@@ -124,9 +124,16 @@ async function capture() {
       await host.waitForFunction(() => getComputedStyle(document.querySelector('.player-chrome')).opacity === '1');
       console.log(theme + ' at ' + await host.locator('#time').innerText());
       const { data } = await session.send('Page.captureScreenshot', { format: 'webp', quality: 94 });
-      shots.push([theme, Buffer.from(data, 'base64')]);
+      shots.push(['room-' + theme, Buffer.from(data, 'base64')]);
+      await host.locator('#tracks-open').click();
+      await host.getByText('More settings', { exact: true }).click();
+      await host.locator('#tracks-dialog').waitFor();
+      await host.mouse.move(2, 2);
+      const settings = await session.send('Page.captureScreenshot', { format: 'webp', quality: 94 });
+      shots.push(['settings-' + theme, Buffer.from(settings.data, 'base64')]);
+      await host.locator('#tracks-close').click();
     }
-    for (const [theme, bytes] of shots) fs.writeFileSync(path.join(output, 'room-' + theme + '.webp'), bytes);
+    for (const [name, bytes] of shots) fs.writeFileSync(path.join(output, name + '.webp'), bytes);
   } catch (error) {
     if (host) console.error((await host.locator('body').innerText()).slice(0, 2500));
     throw error;
@@ -136,4 +143,15 @@ async function capture() {
     fs.rmSync(scratch, { recursive: true, force: true });
   }
 }
-capture().catch(error => { console.error(error); process.exitCode = 1; });
+// Stack the player above the room and queue from the same 1360 x 900 capture.
+function cropPhonePreviews() {
+  const layout = '[0:v]crop=876:504:12:84,scale=448:258[player];' +
+    '[0:v]crop=448:812:904:84[room];[player][room]vstack';
+  for (const theme of ['dark', 'light']) {
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(output, 'room-' + theme + '.webp'),
+      '-filter_complex', layout, '-frames:v', '1', '-quality', '94', path.join(output, 'room-phone-' + theme + '.webp')]);
+  }
+}
+
+if (process.argv[2] === '--phone-from-existing') cropPhonePreviews();
+else capture().then(cropPhonePreviews).catch(error => { console.error(error); process.exitCode = 1; });

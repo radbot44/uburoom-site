@@ -12,7 +12,7 @@
   };
   const SCREENSHOT_ALT = {
     room: 'Igor, Pluto, and Verne watch The General in the Friday night room, with The High Sign next in the queue',
-    settings: 'uburoom Player settings dialog showing personal UbuPlayer video toggle, local file source, HDR mode, and audio track controls',
+    settings: 'Player settings for The General, with HDR, audio, sync correction, and local file playback controls',
   };
   const SOURCE_COMMANDS = {
     windows: [
@@ -95,6 +95,7 @@
     const settingsSrc = SCREENSHOTS['settings-' + themeKey];
 
     const roomSrc = SCREENSHOTS['room-' + themeKey];
+    document.getElementById('phone-room-shot')?.setAttribute('srcset', '/assets/screenshots/room-phone-' + themeKey + '.webp');
     if (img && img.getAttribute('src') !== roomSrc) img.setAttribute('src', roomSrc);
 
     if (lightboxImg && src && lightboxImg.getAttribute('src') !== src) lightboxImg.setAttribute('src', src);

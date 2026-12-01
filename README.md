@@ -44,7 +44,7 @@ Use a sibling `uburoom` checkout with its dependencies installed, Playwright, Ch
 node scripts/capture-room.cjs "/path/to/The General.mp4" "/path/to/The High Sign.mp4" "/path/to/general-poster.png" "/path/to/high-sign-poster.png" 680
 ```
 
-The script creates a temporary local server and three accounts. It writes both 1360×900 WebP captures to `public/assets/screenshots/`.
+The script creates a temporary local server and three accounts. It writes dark and light 1360×900 room and Player settings captures and phone previews to `public/assets/screenshots/`. To rebuild the phone previews after replacing the room captures, run `node scripts/capture-room.cjs --phone-from-existing` with FFmpeg on PATH.
 
 ## Swap in existing captures
 
