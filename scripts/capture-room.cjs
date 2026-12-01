@@ -12,14 +12,17 @@ const { validateSources } = require('../../uburoom/server/sources');
 const { findOnPath } = require('../../uburoom/server/media-tools');
 
 const films = [
-  { title: 'The General', year: 1926, posterTime: 680, file: process.argv[2] },
-  { title: 'The High Sign', year: 1921, posterTime: 180, file: process.argv[3] },
+  { title: 'The General', year: 1926, file: process.argv[2], poster: process.argv[4] },
+  { title: 'The High Sign', year: 1921, file: process.argv[3], poster: process.argv[5] },
 ];
-const captureTime = Number(process.argv[4] || 680);
+const captureTime = Number(process.argv[6] || 680);
 const output = path.resolve(__dirname, '../public/assets/screenshots');
 
 async function capture() {
-  for (const { file } of films) fs.accessSync(file);
+  for (const { file, poster } of films) {
+    fs.accessSync(file);
+    fs.accessSync(poster);
+  }
   const scratch = fs.mkdtempSync(path.join(tmpdir(), 'uburoom-room-capture-'));
   const folder = path.join(scratch, 'films');
   fs.mkdirSync(folder);
@@ -36,8 +39,8 @@ async function capture() {
         if (error.code !== 'EXDEV') throw error;
         fs.copyFileSync(film.file, dest);
       }
-      execFileSync('ffmpeg', ['-loglevel', 'error', '-ss', String(film.posterTime), '-i', dest,
-        '-frames:v', '1', '-vf', 'crop=ih*2/3:ih,scale=240:360', base + '-poster.png']);
+      execFileSync('ffmpeg', ['-loglevel', 'error', '-i', film.poster,
+        '-frames:v', '1', '-vf', 'scale=500:-2', base + '-poster.png']);
     }
     const { certPem, keyPem } = createCertificate();
     const config = {
@@ -98,8 +101,16 @@ async function capture() {
       await host.locator('#library-back').click();
     }
     await host.bringToFront();
-    const play = host.locator('#player-play[aria-label="Play"]');
-    if (await play.isVisible()) await play.click();
+    const play = host.locator('#player-play');
+    if (await play.getAttribute('aria-label') === 'Pause') {
+      await host.evaluate(() => execute({ action: 'media.pause' }));
+    }
+    await host.evaluate(seconds => execute({ action: 'media.seek.absolute', args: { seconds } }), captureTime);
+    await host.waitForFunction(seconds => {
+      const video = document.querySelector('#video');
+      return video.paused && !video.seeking && video.readyState >= 2 && Math.abs(video.currentTime - seconds) < 0.1;
+    }, captureTime);
+    await host.getByText('Playing The General', { exact: true }).waitFor({ state: 'hidden' });
     await host.mouse.move(2, 2);
     const session = await host.context().newCDPSession(host);
     const shots = [];
@@ -108,15 +119,10 @@ async function capture() {
         await host.locator('#theme-toggle').click();
         await host.mouse.move(2, 2);
       }
-      await host.evaluate(seconds => execute({ action: 'media.seek.absolute', args: { seconds } }), captureTime - 2);
-      await host.waitForFunction(seconds => {
-        const video = document.querySelector('#video');
-        return !video.paused && video.readyState >= 2 && video.currentTime >= seconds && video.currentTime < seconds + 2;
-      }, captureTime);
       await host.evaluate(() => document.fonts.ready);
       await host.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-      await host.mouse.move(45, 540);
-      await host.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await host.waitForFunction(() => getComputedStyle(document.querySelector('.player-chrome')).opacity === '1');
+      console.log(theme + ' at ' + await host.locator('#time').innerText());
       const { data } = await session.send('Page.captureScreenshot', { format: 'webp', quality: 94 });
       shots.push([theme, Buffer.from(data, 'base64')]);
     }
