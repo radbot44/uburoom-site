@@ -3,9 +3,9 @@
 
 @layer tokens {
   @font-face {
-    font-family: Inter;
-    src: url('/assets/fonts/InterVariable.woff2') format('woff2');
-    font-weight: 100 900;
+    font-family: 'DM Sans';
+    src: url('/assets/fonts/DMSans-Variable.woff2') format('woff2');
+    font-weight: 100 1000;
     font-style: normal;
     font-display: swap;
   }
@@ -36,7 +36,7 @@
     --danger-hover: #9c2033;
     --hover: color-mix(in srgb, var(--elevated), var(--text) 8%);
     --primary-hover: color-mix(in srgb, var(--primary), var(--text) 10%);
-    --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-heading: 'Uburoom Sans', var(--font-body);
     --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
     --black: #000;
