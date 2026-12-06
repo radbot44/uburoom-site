@@ -79,3 +79,7 @@ Drop any `1360x900` dark/light WebP pairs into `public/assets/screenshots/`:
 - `settings-dark.webp` / `settings-light.webp`
 
 Note: `public/_headers` scopes `immutable` caching to `/assets/fonts/*` and uses a shorter `max-age=3600, stale-while-revalidate=86400` policy for `/assets/screenshots/*` and `/assets/og-card.png`, so swapping screenshots in place updates cleanly.
+
+## Release updates
+
+The download tabs (`Windows installer`, `Portable ZIP`, and `Docker`) automatically resolve asset links and version tags from the latest non-draft, non-prerelease GitHub Release on `radbot44/uburoom`. When publishing a new stable Docker image, also update the pinned image tag in `public/compose.yml` (and `DEFAULT_DOCKER_VERSION` in `public/app.js`) so direct `curl -fsSLO https://uburoom.com/compose.yml` requests match the latest release without waiting on client JavaScript.

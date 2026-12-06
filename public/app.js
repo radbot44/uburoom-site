@@ -28,11 +28,60 @@
       'npm start',
     ].join('\n'),
   };
+  const DEFAULT_DOCKER_VERSION = '0.9.0';
+  const DEFAULT_COMPOSE_URL =
+    (window.location.protocol === 'https:' ? window.location.origin : 'https://uburoom.com') + '/compose.yml';
+  const LATEST_RELEASE_COMPOSE_URL = 'https://github.com/radbot44/uburoom/releases/latest/download/compose.yml';
+
+  function buildDockerComposeYaml(version) {
+    return [
+      'services:',
+      '  uburoom:',
+      '    image: ghcr.io/radbot44/uburoom:' + version,
+      '    restart: unless-stopped',
+      '    stop_grace_period: 45s',
+      '    ports:',
+      '      - "5756:5756"',
+      '    volumes:',
+      '      - uburoom_config:/config',
+      '      - uburoom_secrets:/var/lib/uburoom',
+      '    # To reach Plex or Jellyfin on the Linux Docker host, enable this mapping.',
+      '    # extra_hosts:',
+      '    #   - "host.docker.internal:host-gateway"',
+      '',
+      'volumes:',
+      '  uburoom_config:',
+      '  uburoom_secrets:',
+    ].join('\n');
+  }
+
+  function buildDockerTerminalCommands(composeUrl) {
+    return [
+      'mkdir uburoom && cd uburoom',
+      'curl -fsSLO ' + composeUrl,
+      'docker compose up -d',
+      'docker compose logs uburoom',
+    ].join('\n');
+  }
 
   const forcedColors = window.matchMedia('(forced-colors: active)');
   const brandCache = new Map();
   let currentSurface = 'room';
   let userPickedInstallTab = false;
+  let dockerMode = 'commands';
+  let dockerVersion = DEFAULT_DOCKER_VERSION;
+  let dockerComposeUrl = DEFAULT_COMPOSE_URL;
+
+  function renderDockerSnippet() {
+    const dockerCode = document.getElementById('docker-commands');
+    const dockerCopy = document.getElementById('copy-docker-btn');
+    const text =
+      dockerMode === 'compose'
+        ? buildDockerComposeYaml(dockerVersion)
+        : buildDockerTerminalCommands(dockerComposeUrl);
+    if (dockerCode) dockerCode.textContent = text;
+    if (dockerCopy) dockerCopy.dataset.copyText = text;
+  }
 
   function readAppearance() {
     try {
@@ -338,7 +387,8 @@
         .then(res => (res.ok ? res.json() : null))
         .then(list => {
           if (!Array.isArray(list) || !list.length) return;
-          const release = list.find(item => item && !item.draft);
+          const release =
+            list.find(item => item && !item.draft && !item.prerelease) || list.find(item => item && !item.draft);
           if (!release) return;
 
           const tag = typeof release.tag_name === 'string' ? release.tag_name.trim() : '';
@@ -386,6 +436,26 @@
             zipLink.href = zipAsset.browser_download_url;
             zipLink.title = zipAsset.name;
             zipLink.textContent = tag ? 'Download portable ZIP (' + tag + ')' : 'Download portable ZIP';
+          }
+
+          const composeAsset = findReleaseAsset(assets, /^compose\.ya?ml$/i);
+          const stableVersionMatch = !release.prerelease && /^v(\d+\.\d+\.\d+)$/.exec(tag);
+          if (composeAsset && stableVersionMatch) {
+            dockerVersion = stableVersionMatch[1];
+            if (dockerVersion !== DEFAULT_DOCKER_VERSION) {
+              dockerComposeUrl = LATEST_RELEASE_COMPOSE_URL;
+            }
+            renderDockerSnippet();
+
+            const composeLink = document.getElementById('download-compose-link');
+            if (composeLink) {
+              composeLink.textContent = 'Download compose.yml (' + tag + ')';
+              composeLink.title = 'compose.yml (' + tag + ')';
+              if (dockerVersion !== DEFAULT_DOCKER_VERSION) {
+                composeLink.href = composeAsset.browser_download_url;
+                composeLink.removeAttribute('download');
+              }
+            }
           }
         })
         .catch(() => null);
@@ -460,6 +530,18 @@
       });
     }
 
+    const dockerGroup = document.getElementById('docker-mode-group');
+    const selectDockerMode = selected => {
+      if (!selected || !dockerGroup) return;
+      dockerMode = selected.dataset.dockerMode === 'compose' ? 'compose' : 'commands';
+      for (const btn of dockerGroup.querySelectorAll('button.group-button')) {
+        btn.setAttribute('aria-pressed', String(btn === selected));
+      }
+      renderDockerSnippet();
+    };
+    bindSegmented(dockerGroup, selectDockerMode);
+    renderDockerSnippet();
+
     const osGroup = document.getElementById('source-os-group');
     const sourceCode = document.getElementById('source-commands');
     const sourceCopy = document.getElementById('copy-source-btn');
@@ -478,7 +560,7 @@
     if (platform === 'mac' || platform === 'linux') {
       const unixBtn = document.querySelector('#source-os-group [data-source-os="unix"]');
       if (unixBtn) selectSourceOs(unixBtn);
-      selectInstallTabByKey('source', false);
+      selectInstallTabByKey(platform === 'linux' ? 'docker' : 'source', false);
     }
 
     for (const btn of document.querySelectorAll('[data-copy-text]')) {
