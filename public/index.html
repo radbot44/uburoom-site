@@ -597,31 +597,40 @@
             </div>
 
             <div id="panel-docker" role="tabpanel" aria-labelledby="tab-docker" class="setup-panel install-panel" data-install-panel="docker" hidden>
-              <h3 class="install-panel-title">Docker Compose</h3>
-              <p class="install-panel-sub">Already run Docker on your home server? Add uburoom alongside your other containers.</p>
+              <div class="source-toolbar">
+                <div>
+                  <h3 class="install-panel-title">Docker Compose</h3>
+                  <p class="install-panel-sub">Prebuilt Linux x64 image with Node.js and FFmpeg included. No repo checkout or folder permissions needed.</p>
+                </div>
+                <div id="docker-mode-group" class="watch-segmented" role="group" aria-label="Docker setup view">
+                  <button type="button" class="group-button" data-docker-mode="commands" aria-pressed="true">Terminal</button>
+                  <button type="button" class="group-button" data-docker-mode="compose" aria-pressed="false">compose.yml</button>
+                </div>
+              </div>
 
               <div class="command-dock">
-                <pre class="command-pre">git clone https://github.com/radbot44/uburoom.git
-cd uburoom
-mkdir -p config secrets
-# On Linux hosts, match the container's non-root user (UID/GID 1000):
-chown -R 1000:1000 config secrets &amp;&amp; chmod 700 config secrets
+                <pre id="docker-commands" class="command-pre">mkdir uburoom &amp;&amp; cd uburoom
+curl -fsSLO https://uburoom.com/compose.yml
 docker compose up -d
-docker logs uburoom</pre>
+docker compose logs uburoom</pre>
                 <button
                   type="button"
+                  id="copy-docker-btn"
                   class="room-share-dock-btn"
-                  data-copy-text="git clone https://github.com/radbot44/uburoom.git&#10;cd uburoom&#10;mkdir -p config secrets&#10;chown -R 1000:1000 config secrets &amp;&amp; chmod 700 config secrets&#10;docker compose up -d&#10;docker logs uburoom"
+                  data-copy-text="mkdir uburoom &amp;&amp; cd uburoom&#10;curl -fsSLO https://uburoom.com/compose.yml&#10;docker compose up -d&#10;docker compose logs uburoom"
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-copy"></use></svg>
                   <span>Copy</span>
                 </button>
               </div>
               <p class="hint">
-                Copy the setup code printed by <code>docker logs uburoom</code> and open <code>https://&lt;host&gt;:5756/setup</code>.
-                On Docker Desktop (Windows/macOS), you can skip the <code>chown</code>/<code>chmod</code> line.
+                Open the setup link (or enter the setup code at <code>https://&lt;host&gt;:5756/setup</code>) printed by
+                <code>docker compose logs uburoom</code>. Using Portainer or Dockge? Switch to <strong>compose.yml</strong> above and paste it into a new stack.
               </p>
               <div class="install-actions">
+                <a id="download-compose-link" class="primary" href="/compose.yml" download="compose.yml">
+                  Download compose.yml
+                </a>
                 <a class="quiet" href="https://github.com/radbot44/uburoom/blob/main/docs/docker.md" target="_blank" rel="noopener noreferrer">Docker guide</a>
               </div>
             </div>
