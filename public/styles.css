@@ -437,30 +437,6 @@
   }
 
   /* Standalone App Showcase */
-  .preview-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: var(--space-10);
-    margin-bottom: var(--space-12);
-  }
-  .preview-expand-btn {
-    min-height: var(--space-34);
-    padding: var(--space-6) var(--space-12);
-    border-radius: var(--radius-10);
-    font-size: var(--font-size-13);
-  }
-  .preview-expand-btn svg {
-    width: var(--icon-size-16);
-    height: var(--icon-size-16);
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex: none;
-  }
   .preview-frame {
     margin: 0;
     border-radius: var(--radius-16);

@@ -143,7 +143,6 @@
     const settingsSrc = SCREENSHOTS['settings-' + themeKey];
 
     const roomSrc = SCREENSHOTS['room-' + themeKey];
-    document.getElementById('phone-room-shot')?.setAttribute('srcset', '/assets/screenshots/room-phone-' + themeKey + '.webp');
     if (img && img.getAttribute('src') !== roomSrc) img.setAttribute('src', roomSrc);
 
     if (lightboxImg && src && lightboxImg.getAttribute('src') !== src) lightboxImg.setAttribute('src', src);
@@ -490,7 +489,6 @@
 
     const lightbox = document.getElementById('lightbox');
     const previewTrigger = document.getElementById('preview-trigger');
-    const expandBtn = document.getElementById('preview-expand-btn');
     const ubuplayerShotTrigger = document.getElementById('ubuplayer-shot-trigger');
     const lightboxClose = document.getElementById('lightbox-close');
     let lastLightboxTrigger = null;
@@ -504,7 +502,6 @@
     };
 
     if (previewTrigger) previewTrigger.addEventListener('click', () => openLightbox(previewTrigger));
-    if (expandBtn) expandBtn.addEventListener('click', () => openLightbox(expandBtn));
     if (ubuplayerShotTrigger) {
       ubuplayerShotTrigger.addEventListener('click', () => openLightbox(ubuplayerShotTrigger, 'settings'));
     }

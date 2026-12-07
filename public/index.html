@@ -111,12 +111,6 @@
         <path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" />
         <path d="M9 12l2 2l4 -4" />
       </symbol>
-      <symbol id="icon-expand" viewBox="0 0 24 24">
-        <path d="M16 4l4 0l0 4" />
-        <path d="M14 10l6 -6" />
-        <path d="M8 20l-4 0l0 -4" />
-        <path d="M4 20l6 -6" />
-      </symbol>
       <symbol id="icon-close" viewBox="0 0 24 24">
         <path d="M18 6l-12 12" />
         <path d="M6 6l12 12" />
@@ -228,13 +222,6 @@
         </section>
 
         <section id="showcase" class="showcase" aria-label="Application preview">
-          <div class="preview-bar">
-            <button id="preview-expand-btn" type="button" class="quiet preview-expand-btn" aria-label="Expand screenshot">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-expand"></use></svg>
-              <span>Expand</span>
-            </button>
-          </div>
-
           <figure class="preview-frame">
             <button
               id="preview-trigger"
@@ -242,17 +229,14 @@
               class="preview-trigger"
               aria-label="Open full-size screenshot preview"
             >
-              <picture>
-                <source id="phone-room-shot" media="(max-width: 520px)" srcset="/assets/screenshots/room-phone-dark.webp" width="448" height="1070" />
-                <img
-                  id="preview-shot"
-                  class="preview-shot"
-                  src="/assets/screenshots/room-dark.webp"
-                  width="1360"
-                  height="900"
-                  alt="Igor, Pluto, and Verne watch The General in the Friday night room, with The High Sign next in the queue"
-                />
-              </picture>
+              <img
+                id="preview-shot"
+                class="preview-shot"
+                src="/assets/screenshots/room-dark.webp"
+                width="1360"
+                height="900"
+                alt="Igor, Pluto, and Verne watch The General in the Friday night room, with The High Sign next in the queue"
+              />
             </button>
           </figure>
         </section>
