@@ -552,23 +552,18 @@
               <h3 class="install-panel-title">Windows 64-bit Installer</h3>
               <p class="install-panel-sub">Includes Node.js, FFmpeg, and the tray launcher. No admin prompt needed.</p>
 
-              <div id="installer-unavailable-note" class="install-notice" hidden>
-                <p>
-                  The Windows installer isn't in the latest published release yet. Use the
-                  <button type="button" class="inline-action-link" data-switch-install-tab="portable-zip">Portable ZIP</button>
-                  for now, or check GitHub Releases for upcoming builds.
-                </p>
-              </div>
-
               <ol class="install-steps">
                 <li>Download and run the installer.</li>
                 <li>Open <strong>uburoom</strong> from the finish screen or Start Menu.</li>
                 <li>Follow the setup wizard in your browser.</li>
               </ol>
 
+              <p class="hint">
+                The installer is unsigned, so Windows SmartScreen may show a warning. Only run an installer you got from the official GitHub release.
+              </p>
               <div class="install-actions">
                 <a id="download-setup-link" class="primary" href="https://github.com/radbot44/uburoom/releases/latest" target="_blank" rel="noopener noreferrer">
-                  View GitHub Releases
+                  Find the Windows installer on GitHub
                 </a>
               </div>
             </div>
@@ -576,7 +571,7 @@
             <div id="panel-zip" role="tabpanel" aria-labelledby="tab-zip" class="setup-panel install-panel" data-install-panel="portable-zip" hidden>
               <h3 class="install-panel-title">Windows 64-bit Portable ZIP</h3>
               <p class="install-panel-sub">Unzip and run with no installer. Includes Node.js, FFmpeg, and the tray launcher.</p>
-              <p class="install-panel-sub">Moving to another PC? The encryption key lives outside the portable folder. Save a ZIP with <strong>Server settings → Backup → Back up this server</strong>.</p>
+              <p class="install-panel-sub">Moving to another PC? The encryption key lives outside the portable folder. Save a ZIP with <strong>Server settings → System &amp; backup → Back up this server</strong>.</p>
 
               <ol class="install-steps">
                 <li>Download and unzip the archive.</li>
@@ -619,8 +614,13 @@ docker compose logs uburoom</pre>
                 </button>
               </div>
               <p class="hint">
-                Open the setup link (or enter the setup code at <code>https://&lt;host&gt;:5756/setup</code>) printed by
-                <code>docker compose logs uburoom</code>. Using Portainer or Dockge? Switch to <strong>compose.yml</strong> above and paste it into a new stack.
+                Open the setup link printed by <code>docker compose logs uburoom</code>. If the logs only show a code,
+                open <code>https://localhost:5756/setup</code> on the Docker host (or replace <code>localhost</code> with the
+                Docker host's IP address) and enter the code. Your browser may warn about the local setup certificate.
+                Only continue if the address is the local setup address you expect.
+              </p>
+              <p class="hint">
+                Using Portainer or Dockge? Switch to <strong>compose.yml</strong> above and paste it into a new stack.
               </p>
               <div class="install-actions">
                 <a id="download-compose-link" class="primary" href="/compose.yml">
