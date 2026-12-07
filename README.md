@@ -82,4 +82,4 @@ Note: `public/_headers` scopes `immutable` caching to `/assets/fonts/*` and uses
 
 ## Release updates
 
-The download tabs (`Windows installer`, `Portable ZIP`, and `Docker`) automatically resolve asset links and version tags from the latest non-draft, non-prerelease GitHub Release on `radbot44/uburoom`. When publishing a new stable Docker image, also update the pinned image tag in `public/compose.yml` (and `DEFAULT_DOCKER_VERSION` in `public/app.js`) so direct `curl -fsSLO https://uburoom.com/compose.yml` requests match the latest release without waiting on client JavaScript.
+The download tabs (`Windows installer`, `Portable ZIP`, `Docker`, and `Source`) automatically resolve asset links and version tags from the latest non-draft, non-prerelease GitHub Release on `radbot44/uburoom`. `/compose.yml` is served as a `302` redirect in `public/_redirects` to `https://github.com/radbot44/uburoom/releases/latest/download/compose.yml`, so `curl -fsSLO https://uburoom.com/compose.yml` always pulls the published release asset without updating a static copy in this repository.

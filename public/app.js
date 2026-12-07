@@ -31,7 +31,6 @@
   const DEFAULT_DOCKER_VERSION = '0.11.0';
   const DEFAULT_COMPOSE_URL =
     (window.location.protocol === 'https:' ? window.location.origin : 'https://uburoom.com') + '/compose.yml';
-  const LATEST_RELEASE_COMPOSE_URL = 'https://github.com/radbot44/uburoom/releases/latest/download/compose.yml';
 
   function buildDockerComposeYaml(version) {
     return [
@@ -439,19 +438,13 @@
           const composeAsset = findReleaseAsset(assets, /^compose\.ya?ml$/i);
           if (composeAsset) {
             dockerVersion = stableVersionMatch[1];
-            if (dockerVersion !== DEFAULT_DOCKER_VERSION) {
-              dockerComposeUrl = LATEST_RELEASE_COMPOSE_URL;
-            }
             renderDockerSnippet();
 
             const composeLink = document.getElementById('download-compose-link');
             if (composeLink) {
               composeLink.textContent = 'Download compose.yml (' + tag + ')';
               composeLink.title = 'compose.yml (' + tag + ')';
-              if (dockerVersion !== DEFAULT_DOCKER_VERSION) {
-                composeLink.href = composeAsset.browser_download_url;
-                composeLink.removeAttribute('download');
-              }
+              composeLink.href = composeAsset.browser_download_url;
             }
           }
         })
