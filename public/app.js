@@ -380,12 +380,32 @@
     );
   }
 
+  function showInstallerUnavailable(installSteps, zipAsset, selectInstallTabByKey) {
+    if (!installSteps) return;
+    const notice = document.createElement('div');
+    notice.className = 'install-notice';
+    const message = document.createElement('p');
+    message.textContent = 'The latest release has no Windows installer.';
+    if (zipAsset) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'inline-action-link';
+      button.textContent = 'Portable ZIP';
+      button.addEventListener('click', () => selectInstallTabByKey('portable-zip', true)?.focus());
+      message.append(' Use the ', button, ' instead.');
+    } else {
+      message.append(' Check GitHub Releases for other install options.');
+    }
+    notice.append(message);
+    installSteps.before(notice);
+  }
+
   function hydrateLatestRelease(selectInstallTabByKey, visitorPlatform, showSourceRelease) {
     try {
       fetch('https://api.github.com/repos/radbot44/uburoom/releases/latest')
         .then(res => (res.ok ? res.json() : null))
         .then(release => {
-          if (!release || release.draft || release.prerelease) return;
+          if (release?.draft !== false || release.prerelease !== false) return;
           const tag = typeof release.tag_name === 'string' ? release.tag_name.trim() : '';
           const stableVersionMatch = /^v(\d+\.\d+\.\d+)$/.exec(tag);
           if (!stableVersionMatch) return;
@@ -398,12 +418,17 @@
             releasePill.href = releaseUrl;
           }
 
-          const assets = Array.isArray(release.assets) ? release.assets : [];
+          const assets = release.assets;
+          if (
+            !Array.isArray(assets) ||
+            !assets.every(a => typeof a?.name === 'string' && a.name &&
+              typeof a.browser_download_url === 'string' && a.browser_download_url)
+          ) return;
           const setupAsset = findReleaseAsset(assets, /-setup\.exe$/i);
           const zipAsset = findReleaseAsset(assets, /win-x64.*\.zip$/i);
 
           const setupLink = document.getElementById('download-setup-link');
-          const installerUnavailable = document.getElementById('installer-unavailable-note');
+          const installerPanel = document.getElementById('panel-win');
 
           if (setupAsset) {
             if (setupLink) {
@@ -413,7 +438,6 @@
               setupLink.classList.add('primary');
               setupLink.classList.remove('quiet');
             }
-            if (installerUnavailable) installerUnavailable.hidden = true;
           } else {
             if (setupLink) {
               setupLink.href = releaseUrl;
@@ -422,8 +446,10 @@
               setupLink.classList.remove('primary');
               setupLink.classList.add('quiet');
             }
-            if (installerUnavailable) installerUnavailable.hidden = false;
-            if (!userPickedInstallTab && visitorPlatform === 'windows' && zipAsset) {
+            showInstallerUnavailable(installerPanel?.querySelector('.install-steps'), zipAsset, selectInstallTabByKey);
+            const installerHasFocus = installerPanel?.contains(document.activeElement) ||
+              document.getElementById('tab-win') === document.activeElement;
+            if (!userPickedInstallTab && !installerHasFocus && visitorPlatform === 'windows' && zipAsset) {
               selectInstallTabByKey('portable-zip', false);
             }
           }
@@ -511,14 +537,9 @@
       if (!tablist) return;
       const tab = tablist.querySelector('[data-install-tab="' + key + '"]');
       if (tab) selectInstallTab(tab, byUser);
+      return tab;
     };
     bindTabs(tablist, selectInstallTab);
-
-    for (const switcher of document.querySelectorAll('[data-switch-install-tab]')) {
-      switcher.addEventListener('click', () => {
-        selectInstallTabByKey(switcher.dataset.switchInstallTab, true);
-      });
-    }
 
     const dockerGroup = document.getElementById('docker-mode-group');
     const selectDockerMode = selected => {
