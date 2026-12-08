@@ -63,6 +63,24 @@
     ].join('\n');
   }
 
+  function buildDockerGpuCommands(mode) {
+    const intel = mode === 'intel';
+    const url = dockerGpuUrls[mode];
+    return [
+      'mkdir uburoom && cd uburoom &&',
+      'curl -fsSLO ' + dockerComposeUrl + ' &&',
+      ...(intel
+        ? [
+            "render_gid=$(stat -c '%g' /dev/dri/renderD128) &&",
+            'curl -fsSLO ' + url + ' &&',
+            'sed "s/UBUROOM_RENDER_GID/$render_gid/" compose.intel.yml > compose.override.yml &&',
+          ]
+        : ['curl -fsSL -o compose.override.yml ' + url + ' &&']),
+      'docker compose run --rm --no-deps uburoom node server/encoder-check.js ' + (intel ? 'qsv' : 'nvenc') + ' &&',
+      'docker compose up -d && docker compose logs uburoom',
+    ].join('\n');
+  }
+
   const forcedColors = window.matchMedia('(forced-colors: active)');
   const brandCache = new Map();
   let currentSurface = 'room';
@@ -70,14 +88,24 @@
   let dockerMode = 'commands';
   let dockerVersion = DEFAULT_DOCKER_VERSION;
   let dockerComposeUrl = DEFAULT_COMPOSE_URL;
+  const dockerGpuUrls = {};
 
   function renderDockerSnippet() {
     const dockerCode = document.getElementById('docker-commands');
     const dockerCopy = document.getElementById('copy-docker-btn');
+    const gpuHint = document.getElementById('docker-gpu-hint');
     const text =
       dockerMode === 'compose'
         ? buildDockerComposeYaml(dockerVersion)
-        : buildDockerTerminalCommands(dockerComposeUrl);
+        : dockerGpuUrls[dockerMode]
+          ? buildDockerGpuCommands(dockerMode)
+          : buildDockerTerminalCommands(dockerComposeUrl);
+    if (gpuHint) {
+      gpuHint.hidden = !dockerGpuUrls[dockerMode];
+      gpuHint.textContent = dockerMode === 'nvidia'
+        ? 'Needs the NVIDIA driver and NVIDIA Container Toolkit on the Docker host. The commands test AV1 encoding before starting setup.'
+        : 'Needs Intel graphics with AV1 encoding on Linux. The commands test the GPU before starting setup.';
+    }
     if (dockerCode) dockerCode.textContent = text;
     if (dockerCopy) dockerCopy.dataset.copyText = text;
   }
@@ -250,12 +278,12 @@
       onSelect(target);
       refresh();
     });
-    for (const b of items()) {
-      b.addEventListener('click', () => {
-        onSelect(b);
-        refresh();
-      });
-    }
+    group.addEventListener('click', event => {
+      const button = event.target.closest('button.group-button');
+      if (!items().includes(button)) return;
+      onSelect(button);
+      refresh();
+    });
     refresh();
   }
 
@@ -463,6 +491,18 @@
           const composeAsset = findReleaseAsset(assets, /^compose\.ya?ml$/i);
           if (composeAsset) {
             dockerVersion = stableVersionMatch[1];
+            const downloads = 'https://github.com/radbot44/uburoom/releases/download/' + tag + '/';
+            dockerComposeUrl = downloads + 'compose.yml';
+            for (const mode of ['intel', 'nvidia']) {
+              const file = 'compose.' + mode + '.yml';
+              if (!assets.some(asset => asset.name === file && asset.browser_download_url === downloads + file)) continue;
+              dockerGpuUrls[mode] = downloads + file;
+              const button = document.querySelector('[data-docker-mode="' + mode + '"]');
+              if (button) {
+                button.tabIndex = -1;
+                button.hidden = false;
+              }
+            }
             renderDockerSnippet();
 
             const composeLink = document.getElementById('download-compose-link');
@@ -541,7 +581,7 @@
     const dockerGroup = document.getElementById('docker-mode-group');
     const selectDockerMode = selected => {
       if (!selected || !dockerGroup) return;
-      dockerMode = selected.dataset.dockerMode === 'compose' ? 'compose' : 'commands';
+      dockerMode = selected.dataset.dockerMode;
       for (const btn of dockerGroup.querySelectorAll('button.group-button')) {
         btn.setAttribute('aria-pressed', String(btn === selected));
       }

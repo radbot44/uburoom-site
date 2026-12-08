@@ -574,10 +574,12 @@
               <div class="source-toolbar">
                 <div>
                   <h3 class="install-panel-title">Docker Compose</h3>
-                  <p class="install-panel-sub">Prebuilt Linux x64 image with Node.js and FFmpeg included. No repo checkout or folder permissions needed.</p>
+                  <p class="install-panel-sub">Run on the computer with Docker and Docker Compose installed.</p>
                 </div>
                 <div id="docker-mode-group" class="watch-segmented" role="group" aria-label="Docker setup view">
-                  <button type="button" class="group-button" data-docker-mode="commands" aria-pressed="true">Terminal</button>
+                  <button type="button" class="group-button" data-docker-mode="commands" aria-pressed="true">Standard</button>
+                  <button type="button" class="group-button" data-docker-mode="intel" aria-pressed="false" hidden>Intel graphics</button>
+                  <button type="button" class="group-button" data-docker-mode="nvidia" aria-pressed="false" hidden>NVIDIA graphics</button>
                   <button type="button" class="group-button" data-docker-mode="compose" aria-pressed="false">compose.yml</button>
                 </div>
               </div>
@@ -597,6 +599,7 @@ docker compose logs uburoom</pre>
                   <span>Copy</span>
                 </button>
               </div>
+              <p class="hint" id="docker-gpu-hint" hidden></p>
               <p class="hint">
                 Open the setup link printed by <code>docker compose logs uburoom</code>. If the logs only show a code,
                 open <code>https://localhost:5756/setup</code> on the Docker host (or replace <code>localhost</code> with the
@@ -604,12 +607,13 @@ docker compose logs uburoom</pre>
                 Only continue if the address is the local setup address you expect.
               </p>
               <p class="hint">
-                Using Portainer or Dockge? Switch to <strong>compose.yml</strong> above and paste it into a new stack.
+                Using Portainer or Dockge? Download <strong>compose.yml</strong> and paste it into a new stack.
               </p>
               <div class="install-actions">
                 <a id="download-compose-link" class="primary" href="/compose.yml">
                   Download compose.yml
                 </a>
+                <a class="quiet" href="https://github.com/radbot44/uburoom/blob/main/docs/docker.md#hardware-transcoding-optional">GPU setup help</a>
                 <a class="quiet" href="https://github.com/radbot44/uburoom/blob/main/docs/docker.md#update-or-switch-an-existing-installation" target="_blank" rel="noopener noreferrer">Update an existing install</a>
               </div>
             </div>
