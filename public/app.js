@@ -28,7 +28,7 @@
       'npm start',
     ].join('\n'),
   };
-  const DEFAULT_DOCKER_VERSION = '0.11.0';
+  const DEFAULT_DOCKER_VERSION = '0.12.0';
   const DEFAULT_COMPOSE_URL =
     (window.location.protocol === 'https:' ? window.location.origin : 'https://uburoom.com') + '/compose.yml';
 
