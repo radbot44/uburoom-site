@@ -159,5 +159,7 @@ function cropPhonePreviews() {
   }
 }
 
+const { renderOgCard } = require('./render-og-card.cjs');
+
 if (process.argv[2] === '--phone-from-existing') cropPhonePreviews();
-else capture().then(cropPhonePreviews).catch(error => { console.error(error); process.exitCode = 1; });
+else capture().then(cropPhonePreviews).then(renderOgCard).catch(error => { console.error(error); process.exitCode = 1; });
