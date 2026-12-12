@@ -54,21 +54,10 @@ To rebuild only the phone previews after replacing the room captures, run `node 
 
 ### Refresh the Open Graph preview card
 
-After updating `public/assets/screenshots/room-dark.webp`, refresh the inset room preview in `public/assets/og-card.png` by fitting `room-dark.webp` to `554×518` (anchored top-left) with a `16px` rounded-rectangle mask and pasting it at `(593, 56)` using Pillow:
+`scripts/capture-room.cjs` automatically refreshes `public/assets/og-card.png` after updating the screenshots. To regenerate only the social preview card from the current `public/assets/screenshots/room-dark.webp` and site assets, run:
 
-```python
-from PIL import Image, ImageDraw, ImageOps
-from pathlib import Path
-
-assets = Path("public/assets")
-card = Image.open(assets / "og-card.png").convert("RGB")
-room = Image.open(assets / "screenshots/room-dark.webp")
-size = (554, 518)
-preview = ImageOps.fit(room, size, Image.Resampling.LANCZOS, centering=(0, 0))
-mask = Image.new("L", size)
-ImageDraw.Draw(mask).rounded_rectangle((0, 0, 553, 517), radius=16, fill=255)
-card.paste(preview, (593, 56), mask)
-card.save(assets / "og-card.png", optimize=True)
+```sh
+node scripts/render-og-card.cjs
 ```
 
 ## Swap in existing captures
