@@ -38,52 +38,52 @@ const cardHtml = `<!doctype html>
         height: 630px;
         display: flex;
         align-items: center;
-        padding: 56px 53px 56px 52px;
-        gap: 44px;
+        padding: 40px 36px 40px 44px;
+        gap: 32px;
         box-sizing: border-box;
       }
       .og-copy {
-        flex: 1;
+        flex: 0 0 386px;
         min-width: 0;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
       }
       .og-brand {
-        height: 36px;
+        height: 34px;
         width: auto;
         display: block;
       }
       .og-title {
-        margin: 26px 0 0;
+        margin: 22px 0 0;
         font-family: var(--font-heading);
-        font-size: 46px;
+        font-size: 43px;
         font-weight: 800;
         line-height: 1.08;
         letter-spacing: -0.025em;
         color: var(--text);
       }
       .og-subtitle {
-        margin: 20px 0 0;
+        margin: 18px 0 0;
         font-family: var(--font-body);
-        font-size: 19px;
-        line-height: 1.48;
+        font-size: 17.5px;
+        line-height: 1.45;
         color: var(--muted);
       }
       .og-chips {
-        margin-top: 24px;
+        margin-top: 20px;
         display: flex;
         flex-wrap: wrap;
-        gap: 9px;
+        gap: 8px;
       }
       .og-chips .source-chip {
-        min-height: 34px;
-        padding: 5px 13px;
-        font-size: 14px;
-        gap: 7px;
+        min-height: 32px;
+        padding: 4px 12px;
+        font-size: 13.5px;
+        gap: 6px;
       }
       .og-footer {
-        margin-top: 28px;
+        margin-top: 24px;
         font-family: var(--font-body);
         font-size: 15px;
         display: flex;
@@ -97,20 +97,19 @@ const cardHtml = `<!doctype html>
       }
       .og-preview {
         flex: none;
-        width: 554px;
-        height: 518px;
+        width: 702px;
+        height: 426px;
         border-radius: 16px;
         border: 1px solid var(--border);
         overflow: hidden;
-        background: var(--card);
-        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+        background: var(--background);
+        box-shadow: 0 22px 52px rgba(0, 0, 0, 0.5);
       }
       .og-preview img {
         width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: left top;
+        height: auto;
         display: block;
+        margin-top: -38px;
       }
     </style>
   </head>
