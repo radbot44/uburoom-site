@@ -77,11 +77,11 @@ async function capture() {
       await page.locator('#identity-name').filter({ hasText: name }).waitFor();
     }
     [host] = pages;
-    await host.locator('#create').click();
+    await host.locator('#lobby-create:visible, #create:visible').first().click();
     await host.locator('#room-name').fill('Friday night');
     await host.locator('#room-create').click();
     for (const page of pages.slice(1)) {
-      await page.locator('#lobby-rooms .room-actions :is(a,button)').first().click();
+      await page.locator('#lobby-join').click();
     }
     await host.locator('#room-participants').getByText('verne', { exact: true }).waitFor();
     await host.locator('.library-home-card[data-section="film"]').click();
@@ -90,7 +90,7 @@ async function capture() {
       await host.locator('.library-tile .library-title').filter({ hasText: film.title }).click();
       await host.locator('.library-detail-actions .library-queue-add').click();
       const item = host.locator('#queue-panel').getByText(film.title, { exact: true }).first();
-      const join = host.locator('#lobby-rooms .room-actions :is(a,button):visible').first();
+      const join = host.locator('#lobby-join:visible').first();
       await item.or(join).first().waitFor();
       if (await join.isVisible()) {
         await join.click();
@@ -116,7 +116,13 @@ async function capture() {
     const shots = [];
     for (const theme of ['dark', 'light']) {
       if (await host.locator('html').getAttribute('data-theme') !== theme) {
-        await host.locator('#theme-toggle').click();
+        if (!await host.locator('#theme-toggle').isVisible()) {
+          await host.locator('#identity').click();
+          await host.locator('#theme-toggle').click();
+          await host.locator('#account-close').click();
+        } else {
+          await host.locator('#theme-toggle').click();
+        }
         await host.mouse.move(2, 2);
       }
       await host.evaluate(() => document.fonts.ready);
