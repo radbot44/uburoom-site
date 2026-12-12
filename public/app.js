@@ -140,11 +140,8 @@
     const svg = document.createElementNS(ns, 'svg');
     const use = document.createElementNS(ns, 'use');
     svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '2');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('fill', 'currentColor');
+    svg.setAttribute('fill-rule', 'evenodd');
     svg.setAttribute('aria-hidden', 'true');
     use.setAttribute('href', '#icon-' + name);
     svg.append(use);

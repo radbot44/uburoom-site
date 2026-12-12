@@ -300,11 +300,9 @@
   .appearance-thumb svg {
     width: var(--space-12);
     height: var(--space-12);
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    fill-rule: evenodd;
+    stroke: none;
     pointer-events: none;
   }
   .appearance-toggle[aria-checked='true'] .appearance-thumb {
@@ -414,11 +412,9 @@
   .source-chip > svg {
     width: var(--icon-size-16);
     height: var(--icon-size-16);
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    fill-rule: evenodd;
+    stroke: none;
     display: block;
     flex: none;
     color: var(--muted);
@@ -498,11 +494,9 @@
   .lightbox-close svg {
     width: var(--icon-size-16);
     height: var(--icon-size-16);
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    fill-rule: evenodd;
+    stroke: none;
   }
   .lightbox-stage {
     overflow: auto;
@@ -597,11 +591,9 @@
   .arch-node > svg {
     width: var(--icon-size-18);
     height: var(--icon-size-18);
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    fill-rule: evenodd;
+    stroke: none;
     color: var(--muted);
     flex: none;
   }
@@ -666,11 +658,9 @@
   .arch-hub svg {
     width: 34px;
     height: 34px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    fill-rule: evenodd;
+    stroke: none;
   }
   .arch-hub-label {
     font-size: var(--font-size-13);
@@ -705,11 +695,9 @@
   .how-step-icon svg {
     width: var(--icon-size-18);
     height: var(--icon-size-18);
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    fill-rule: evenodd;
+    stroke: none;
   }
   .how-step h3 {
     font-size: var(--font-size-16);
@@ -747,11 +735,9 @@
   .feature-symbol svg {
     width: 20px;
     height: 20px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    fill-rule: evenodd;
+    stroke: none;
   }
   .feature-symbol-discord {
     background: var(--discord);
@@ -844,11 +830,9 @@
   .watch-panel-symbol svg {
     width: var(--watch-icon-size);
     height: var(--watch-icon-size);
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    fill-rule: evenodd;
+    stroke: none;
     display: block;
   }
   .release-pill {
@@ -1005,11 +989,9 @@
     width: var(--icon-size-16);
     height: var(--icon-size-16);
     flex: none;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    fill-rule: evenodd;
+    stroke: none;
   }
 
   /* FAQ */
@@ -1045,11 +1027,9 @@
   .faq-chevron {
     width: var(--icon-size-18);
     height: var(--icon-size-18);
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    fill-rule: evenodd;
+    stroke: none;
     color: var(--muted);
     flex: none;
     transition: transform 150ms ease;
@@ -1130,11 +1110,9 @@
   .watch-popover .popover-icon svg {
     width: var(--popover-icon-size);
     height: var(--popover-icon-size);
-    stroke: currentColor;
-    stroke-width: 2;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    fill-rule: evenodd;
+    stroke: none;
   }
   .watch-popover.state-success {
     border-color: color-mix(in srgb, var(--success) 40%, var(--border));
