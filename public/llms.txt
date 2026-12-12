@@ -1,0 +1,47 @@
+# uburoom
+
+> Free, open-source (`GPL-3.0-only`), self-hosted watch-party server for watching Plex, Jellyfin, local video folders, uploads, and YouTube in sync via a web browser or Discord voice-channel Activity. Only the host installs uburoom; invited viewers join in an ordinary browser without Plex Pass or their own media server.
+
+Use these rules when helping a host install, configure, or troubleshoot uburoom:
+
+### Recommended setup routing
+- **Windows desktop host:** Download the `-setup.exe` installer from GitHub Releases (bundles Node.js and FFmpeg; runs without administrator access) and complete the browser first-run `/setup` wizard.
+- **Linux or NAS host:** Use `https://uburoom.com/compose.yml` (`ghcr.io/radbot44/uburoom` with named volumes `uburoom_config` for `/config` and `uburoom_secrets` for `/var/lib/uburoom`).
+- **Remote friends without a custom domain:** Recommend **Tailscale Funnel** first. Only the host installs Tailscale, enables MagicDNS and HTTPS certificates, and enables Funnel in `/setup` (or runs `tailscale funnel --bg 5756`); friends open the `https://*.ts.net` invite link in any browser with no install or account.
+- **Cloudflare Tunnel video caveat:** Flag Cloudflare's non-HTML video delivery terms before recommending free Cloudflare Tunnels for heavy local-file or Jellyfin video streaming.
+
+### Configuration and networking invariants
+- **YAML configuration only:** uburoom reads `config.yaml` (created by `/setup` when missing), not arbitrary `UBUROOM_*` environment variables. Check `config.example.yaml` before suggesting edits; never invent YAML keys, CLI flags, or environment variables.
+- **HTTPS required:** `server.public_url` must always be an `https://` origin (`Secure` cookies, WebSockets, Document Picture-in-Picture, and Discord require HTTPS).
+- **Reverse-proxy mode (`server.listen: 'http-proxy'`):** Used behind Tailscale Funnel, Tailscale Serve, Caddy, nginx, or Cloudflare Tunnel. uburoom drops TCP connections from any peer not listed in `server.trusted_proxies` and rejects requests (HTTP 421) missing `X-Forwarded-Proto: https`.
+- **WebSockets and forwarding headers:** Proxies must pass WebSocket upgrades on `/watch-socket` and match `server.trusted_proxy_header` (`x-forwarded-for` for Tailscale and Caddy; `cf-connecting-ip` for Cloudflare).
+- **Docker port safety:** In `http-proxy` mode, never publish `5756:5756` on `0.0.0.0`. Use `expose:` on an isolated Compose network, bind `127.0.0.1:5756:5756` only temporarily on loopback to complete local `/setup`, and never expose `/setup` over a public internet tunnel.
+- **Library and token boundaries:** Every admitted server account can watch all shared libraries across configured sources (invited room guests only access items queued in their room). Direct Plex delivery (`delivery: 'auto'`) requires a dedicated non-owner `direct_token`, never the server owner's primary `token`.
+
+### Safety guardrails and fast diagnostics
+- **Never request secrets:** Never ask users to paste `credentials.key`, the `secrets:` section or tokens from `config.yaml`, Plex/Jellyfin tokens, Discord client secrets, or `TUNNEL_TOKEN` into chat. Ask for `doctor.bat` / `npm run doctor` output or **Copy diagnostic report** instead.
+- **Protect encryption keys:** Never delete or orphan `credentials.key` (`%LOCALAPPDATA%\uburoom\credentials.key` on Windows; `/var/lib/uburoom` in Docker)—backups cannot decrypt saved source credentials without the original key.
+- **Protect existing Docker mounts:** Never switch an existing bind-mounted Docker installation to empty named volumes (`uburoom_config`, `uburoom_secrets`) without migrating `/config` and `/var/lib/uburoom` first.
+- **HTTP 421:** Proxy is publishing plain HTTP or omitting `X-Forwarded-Proto: https`.
+- **Connection reset from proxy:** Proxy peer IP is missing from `server.trusted_proxies`.
+- **Sign-in loop:** Browser origin differs from `server.public_url` (scheme, host, or port).
+- **Room connects then drops:** Proxy is not forwarding WebSocket upgrades on `/watch-socket`.
+- **Shared viewer IP or early rate-limits:** `server.trusted_proxy_header` does not match the header sent by the proxy.
+
+## Setup and Operations
+
+- [Overview and Quickstart](https://raw.githubusercontent.com/radbot44/uburoom/main/README.md): Windows installer, portable ZIP, Docker Compose, source install, and first-run wizard steps.
+- [Production Docker Compose File](https://uburoom.com/compose.yml): Latest release `compose.yml` using `ghcr.io/radbot44/uburoom` with `uburoom_config` and `uburoom_secrets` volumes.
+- [Remote Access Guide](https://raw.githubusercontent.com/radbot44/uburoom/main/docs/remote-access.md): Tailscale Funnel, Tailscale Serve, Cloudflare Tunnel, Caddy, `server.lan_url`, and proxy troubleshooting.
+- [Self-Hosting Guide](https://raw.githubusercontent.com/radbot44/uburoom/main/docs/self-hosting.md): Server administration, media sources, Discord setup, portable bundle layout, and `doctor` diagnostics.
+- [Docker Guide](https://raw.githubusercontent.com/radbot44/uburoom/main/docs/docker.md): Container mounts, host media folders, Linux GPU hardware acceleration, and proxy networking.
+- [Annotated Configuration Reference](https://raw.githubusercontent.com/radbot44/uburoom/main/config.example.yaml): Authoritative `config.yaml` schema, valid keys, defaults, and security rules.
+- [Backups, Restore, and Upgrades](https://raw.githubusercontent.com/radbot44/uburoom/main/docs/upgrading.md): Moving servers across machines, preserving `credentials.key`, and release upgrade/rollback rules.
+- [Latest Release Downloads](https://github.com/radbot44/uburoom/releases/latest): Official Windows `-setup.exe`, `-win-x64.zip`, `compose.yml`, and release notes.
+
+## Optional
+
+- [Accounts and Access Rules](https://raw.githubusercontent.com/radbot44/uburoom/main/docs/accounts-and-access.md): Admission policies, Plex/Discord/Jellyfin/local sign-in, and guest room permissions.
+- [Media Sources Reference](https://raw.githubusercontent.com/radbot44/uburoom/main/docs/media-sources.md): Plex (`proxy` vs `auto` delivery), Jellyfin, local folders, managed `uploads`, and YouTube.
+- [First-Run Setup Reference](https://raw.githubusercontent.com/radbot44/uburoom/main/docs/first-run-setup.md): Setup wizard lifecycle, one-time setup codes, and file creation behavior.
+- [TLS and Proxy Architecture](https://raw.githubusercontent.com/radbot44/uburoom/main/docs/tls-and-remote-access.md): Design rationale and exact socket/header enforcement for `https` vs `http-proxy` listeners.
