@@ -1,6 +1,6 @@
 # uburoom.com static site
 
-Zero-framework static site for `uburoom.com` built for Cloudflare Workers Static Assets using uburoom's shared tokens, bundled variable fonts (`Uburoom Sans` + `DM Sans`), `.appearance-toggle` switch, `.watch-panel-symbol` badges, theme-synced live captures (`public/assets/screenshots/*.webp`), and GitHub Releases asset wiring.
+Zero-framework static site for `uburoom.com` built for Cloudflare Workers Static Assets using uburoom's shared tokens, bundled variable fonts (`Uburoom Sans` + `DM Sans`), `.appearance-toggle` switch, plain `--secondary` `.watch-panel-symbol` section icons, theme-synced live captures (`public/assets/screenshots/*.webp`), and GitHub Releases asset wiring.
 
 ## Local development
 

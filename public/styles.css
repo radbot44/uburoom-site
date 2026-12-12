@@ -30,9 +30,12 @@
     --on-primary: #101217;
     --accent-text: var(--primary);
     --discord: #5865f2;
+    --discord-hover: #4752c4;
     --error: #ff9ca1;
     --danger: #b6263c;
     --success: #44c78a;
+    --good: #a5c96b;
+    --warning: #e8b45c;
     --danger-hover: #9c2033;
     --hover: color-mix(in srgb, var(--elevated), var(--text) 8%);
     --primary-hover: color-mix(in srgb, var(--primary), var(--text) 10%);
@@ -46,11 +49,8 @@
     --danger-a45: rgba(182, 38, 60, 0.45);
     --white: #fff;
     --font-size-12: 12px;
-    --font-size-13: 13px;
     --font-size-14: 14px;
-    --font-size-15: 15px;
     --font-size-16: 16px;
-    --font-size-18: 18px;
     --font-size-20: 20px;
     --font-size-24: 24px;
     --font-size-32: 32px;
@@ -75,6 +75,7 @@
     --space-34: 34px;
     --space-40: 40px;
     --space-44: 44px;
+    --space-48: 48px;
     --space-56: 56px;
     --space-72: 72px;
     --radius-6: 6px;
@@ -113,6 +114,8 @@
     --text: #242329;
     --muted: #5f5c66;
     --success: #218a60;
+    --good: #6c8c30;
+    --warning: #a96d12;
     --accent-text: color-mix(in srgb, var(--primary) 30%, var(--text));
     --error: #a52439;
     --black-a72: rgba(24, 24, 30, 0.72);
@@ -171,7 +174,7 @@
     line-height: 1.2;
   }
   h3 {
-    font-size: var(--font-size-18);
+    font-size: var(--font-size-20);
     line-height: 1.3;
   }
   p {
@@ -225,7 +228,7 @@
   }
   .hint {
     color: var(--muted);
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-14);
     line-height: 1.5;
   }
   .text-link {
@@ -351,7 +354,7 @@
   .hero-cta {
     min-height: var(--space-44);
     padding: var(--space-10) var(--space-22);
-    font-size: var(--font-size-15);
+    font-size: var(--font-size-16);
   }
 
   /* Hero */
@@ -398,7 +401,7 @@
     background: var(--card);
     border: var(--space-1) solid var(--border);
     color: var(--text);
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-14);
     font-weight: 500;
     white-space: nowrap;
   }
@@ -489,7 +492,7 @@
     min-height: var(--space-34);
     padding: var(--space-6) var(--space-12);
     border-radius: var(--radius-10);
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-14);
   }
   .lightbox-close svg {
     width: var(--icon-size-16);
@@ -652,18 +655,18 @@
     justify-items: center;
     gap: var(--space-8);
     font-family: var(--font-heading);
-    font-size: var(--font-size-18);
+    font-size: var(--font-size-20);
     font-weight: 700;
   }
-  .arch-hub svg {
-    width: 34px;
-    height: 34px;
-    fill: currentColor;
-    fill-rule: evenodd;
-    stroke: none;
+  .arch-hub .oomark-icon {
+    width: var(--space-48);
+    height: var(--space-40);
+    display: block;
+    fill: none;
+    stroke: currentColor;
   }
   .arch-hub-label {
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-14);
     font-weight: 600;
     color: var(--muted);
   }
@@ -733,8 +736,8 @@
     place-items: center;
   }
   .feature-symbol svg {
-    width: 20px;
-    height: 20px;
+    width: var(--space-20);
+    height: var(--space-20);
     fill: currentColor;
     fill-rule: evenodd;
     stroke: none;
@@ -744,7 +747,7 @@
     border-color: var(--discord);
   }
   .feature-card h3 {
-    font-size: var(--font-size-18);
+    font-size: var(--font-size-20);
   }
   .feature-card p {
     color: var(--muted);
@@ -807,24 +810,19 @@
   .watch-panel-heading {
     display: flex;
     align-items: center;
-    gap: var(--space-10);
+    gap: var(--watch-control-gap);
     font-size: clamp(1.5rem, 3vw, 2rem);
     line-height: 1.2;
   }
   .watch-panel-heading .watch-panel-title {
     position: relative;
-    top: var(--space-1);
+    top: var(--space-2);
   }
   .watch-panel-symbol {
-    width: var(--watch-control-height);
-    height: var(--watch-control-height);
-    min-width: var(--watch-control-height);
-    min-height: var(--watch-control-height);
-    border-radius: var(--watch-control-radius);
-    background: var(--primary);
-    color: var(--on-primary);
-    display: inline-grid;
-    place-items: center;
+    color: var(--secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex: none;
   }
   .watch-panel-symbol svg {
@@ -845,7 +843,7 @@
     border: var(--space-1) solid var(--border);
     color: var(--muted);
     text-decoration: none;
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-14);
     font-weight: 500;
     white-space: nowrap;
   }
@@ -875,7 +873,7 @@
     font-weight: 600;
   }
   .install-panel-title {
-    font-size: var(--font-size-18);
+    font-size: var(--font-size-20);
   }
   .install-panel-sub {
     color: var(--muted);
@@ -898,7 +896,7 @@
     margin: var(--space-16) 0 0;
     padding-left: var(--space-20);
     color: var(--text);
-    font-size: var(--font-size-15);
+    font-size: var(--font-size-16);
   }
   .install-steps li + li {
     margin-top: var(--space-8);
@@ -933,7 +931,7 @@
     border-radius: var(--radius-8);
     background: transparent;
     color: var(--muted);
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-12);
     font-weight: 500;
   }
   .watch-segmented .group-button:hover {
@@ -961,7 +959,7 @@
     flex: 1;
     min-width: 0;
     font-family: var(--font-mono);
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-14);
     line-height: 1.6;
     color: var(--text);
     white-space: pre-wrap;
@@ -978,7 +976,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-6);
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-12);
     font-weight: 600;
     flex: none;
   }
@@ -1040,7 +1038,7 @@
   .faq-body {
     padding: 0 var(--space-20) var(--space-18);
     color: var(--muted);
-    font-size: var(--font-size-15);
+    font-size: var(--font-size-16);
     line-height: 1.6;
   }
 
@@ -1185,7 +1183,7 @@
     object-fit: contain;
   }
   .footer-brand {
-    width: 120px;
+    width: var(--brand-mobile-width);
   }
   .site-main {
     display: grid;
@@ -1224,7 +1222,7 @@
   .doc-links a {
     color: var(--muted);
     text-decoration: none;
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-14);
   }
   .doc-links a:hover {
     color: var(--text);
