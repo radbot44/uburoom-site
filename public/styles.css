@@ -434,6 +434,25 @@
   .discord-badge > img {
     display: block;
   }
+  .hero-watchnight {
+    margin: var(--space-16) auto 0;
+    max-width: 62ch;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    color: var(--muted);
+    font-size: var(--font-size-14);
+    line-height: 1.5;
+  }
+  .hero-watchnight > img {
+    width: var(--icon-size-16);
+    height: var(--icon-size-16);
+    border-radius: var(--space-3);
+    display: block;
+    flex: none;
+  }
 
   /* Standalone App Showcase */
   .preview-frame {
@@ -992,6 +1011,71 @@
     stroke: none;
   }
 
+  .watchnight-card {
+    margin-top: var(--space-16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+  .watchnight-card-copy {
+    flex: 1;
+    min-width: 0;
+  }
+  .watchnight-card-copy p {
+    margin-top: var(--space-8);
+    max-width: 68ch;
+    color: var(--muted);
+    font-size: var(--font-size-14);
+    line-height: 1.55;
+  }
+  .watchnight-card-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+  }
+  .watchnight-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--font-size-24);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--orange), var(--pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  :root[data-theme='light'] .watchnight-title {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--orange) 72%, var(--text)),
+      color-mix(in srgb, var(--pink) 76%, var(--text))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .watchnight-by {
+    color: var(--muted);
+    font-size: var(--font-size-14);
+    font-weight: 500;
+  }
+  .watchnight-plex-chip {
+    min-height: var(--space-24);
+    padding: var(--space-2) var(--space-8);
+    font-size: var(--font-size-12);
+  }
+  .watchnight-plex-chip > img {
+    width: var(--space-14);
+    height: var(--space-14);
+  }
+  .watchnight-card-action {
+    flex: none;
+  }
+  .watchnight-open {
+    border: var(--space-1) solid var(--border);
+  }
+
   /* FAQ */
   .faq-list {
     display: grid;
@@ -1281,6 +1365,14 @@
     .how-steps,
     .feature-grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .watchnight-card {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-16);
+    }
+    .watchnight-open {
+      width: 100%;
     }
   }
 
