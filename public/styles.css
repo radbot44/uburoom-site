@@ -437,21 +437,10 @@
   .hero-watchnight {
     margin: var(--space-16) auto 0;
     max-width: 62ch;
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-8);
     color: var(--muted);
     font-size: var(--font-size-14);
     line-height: 1.5;
-  }
-  .hero-watchnight > img {
-    width: var(--icon-size-16);
-    height: var(--icon-size-16);
-    border-radius: var(--space-3);
-    display: block;
-    flex: none;
+    text-wrap: balance;
   }
 
   /* Standalone App Showcase */
@@ -1060,14 +1049,10 @@
     font-size: var(--font-size-14);
     font-weight: 500;
   }
-  .watchnight-plex-chip {
+  .watchnight-badge {
     min-height: var(--space-24);
     padding: var(--space-2) var(--space-8);
     font-size: var(--font-size-12);
-  }
-  .watchnight-plex-chip > img {
-    width: var(--space-14);
-    height: var(--space-14);
   }
   .watchnight-card-action {
     flex: none;
