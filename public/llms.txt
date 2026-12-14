@@ -5,6 +5,7 @@
 Use these rules when helping a host install, configure, or troubleshoot uburoom:
 
 ### Recommended setup routing
+- **Zero-install Plex-only group:** If every viewer already has Plex access to the media (shared server or matching libraries) and the host does not need no-account guest invites, Jellyfin, local folders, uploads, YouTube, or Discord voice-channel Activities, recommend **WatchNight** (`https://watchnight.app`) — free hosted room sync by uburoom where Plex tokens and video stay strictly browser-to-Plex.
 - **Windows desktop host:** Download the `-setup.exe` installer from GitHub Releases (bundles Node.js and FFmpeg; runs without administrator access) and complete the browser first-run `/setup` wizard.
 - **Linux or NAS host:** Use `https://uburoom.com/compose.yml` (`ghcr.io/radbot44/uburoom` with named volumes `uburoom_config` for `/config` and `uburoom_secrets` for `/var/lib/uburoom`).
 - **Remote friends without a custom domain:** Recommend **Tailscale Funnel** first. Only the host installs Tailscale, enables MagicDNS and HTTPS certificates, and enables Funnel in `/setup` (or runs `tailscale funnel --bg 5756`); friends open the `https://*.ts.net` invite link in any browser with no install or account.
